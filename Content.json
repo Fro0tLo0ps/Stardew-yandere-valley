@@ -1,0 +1,49 @@
+{
+  "Format": "2.8.0",
+  "ConfigSchema": {
+    "RequiredHearts": {
+      "AllowValues": "5, 6, 7, 8",
+      "Default": "7"
+    }
+  },
+  "Changes": [
+    {
+      "LogName": "Dark Yandere Dialogue - All Marriage Candidates",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail, Characters/Dialogue/Alex, Characters/Dialogue/Elliott, Characters/Dialogue/Emily, Characters/Dialogue/Harvey, Characters/Dialogue/Leah, Characters/Dialogue/Maru, Characters/Dialogue/Penny, Characters/Dialogue/Sam, Characters/Dialogue/Sebastian, Characters/Dialogue/Shane, Characters/Dialogue/Haley",
+      "Entries": {
+        "Mon": "You left your front door unlocked last night, @. Don't worry... I locked it for you after I finished watching you sleep.$s",
+        "Tue": "Your crops looked a little dry around 2:00 AM, so I watered a few rows before you woke up. You don't need anyone else helping you.$l",
+        "Wed": "I checked on your animals before dawn. They're so quiet when you're asleep... almost as quiet as you are.$h",
+        "Thu": "I saw someone else walking toward your farm yesterday. I made sure they understood you already belong to me.$a",
+        "Fri": "The floorboards near your bed creak on the third step from the door. Funny the things you learn when you visit every night.$s",
+        "Sat": "You don't need to lock your windows, @. If I want to see you at midnight, a latch won't stop me.$l",
+        "Sun": "I swept the dirt off your porch at 3:00 AM and left something by your bed. Tell me you felt me there.$h",
+        "spring_12": "Keep your eyes on me today, @. If you look at anyone else in town, I'll follow you home tonight and remind you who you belong to.$a",
+        "fall_27": "Everyone else thinks Spirit's Eve is scary, but nothing in that maze is half as obsessive as me waiting outside your farmhouse window.$l"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "{{Range: {{RequiredHearts}}, 14}}"
+      }
+    },
+    {
+      "LogName": "Late Night Farm Break-In Events",
+      "Action": "EditData",
+      "Target": "Data/Events/Farm",
+      "Entries": {
+        "9948001/f Abigail 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Abigail 64 14 2/skippable/pause 600/emote Abigail 8/speak Abigail \"@... you're back late. I was just inside your house checking your bedside drawer. Your lock is way too easy to pick.$s\"/move Abigail 0 1 2/speak Abigail \"I watered your crops and fed the animals so you wouldn't be tired. Now go inside... I'll be watching from the trees.$l\"/move Abigail -5 0 3/warp Abigail -100 -100/playSound doorClose/end",
+        "9948002/f Sebastian 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Sebastian 64 14 2/skippable/pause 600/emote Sebastian 40/speak Sebastian \"You weren't in bed when I climbed through your window ten minutes ago, @. Don't scare me like that.$a\"/move Sebastian 0 1 2/speak Sebastian \"I already took care of the farm chores in the dark. Go to sleep... I'm not leaving your porch until morning.$l\"/move Sebastian 5 0 1/warp Sebastian -100 -100/end",
+        "9948003/f Haley 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Haley 64 14 2/skippable/pause 600/emote Haley 16/speak Haley \"There you are! I've been waiting inside your living room since midnight. Honestly, your spare key under the mat is pathetic.$h\"/move Haley 0 1 2/speak Haley \"I ruined my shoes watering your plants in the dark just so you'd think of me first thing tomorrow. Goodnight, @.$l\"/move Haley -5 0 3/warp Haley -100 -100/end",
+        "9948004/f Alex 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Alex 64 14 2/skippable/pause 600/speak Alex \"Hey, @. Don't freak out—I slipped the latch on your back window to make sure nobody else was in your house.$a\"/move Alex 0 1 2/speak Alex \"I hauled water and checked your barn while I waited. Nobody protects what's theirs like I do.$l\"/move Alex 5 0 1/warp Alex -100 -100/end",
+        "9948005/f Sam 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Sam 64 14 2/skippable/pause 600/speak Sam \"Whoa, you caught me coming out your front door... I was just listening to you breathe for a bit, okay?$s\"/move Sam 0 1 2/speak Sam \"I watered your garden and fed the animals before you got back. Don't tell anyone I have a copy of your house key.$l\"/move Sam -5 0 3/warp Sam -100 -100/end",
+        "9948006/f Shane 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Shane 64 14 2/skippable/pause 600/speak Shane \"...Yeah, I broke into your place again. Sitting on the edge of your bed is the only time my head stays quiet, @.$s\"/move Shane 0 1 2/speak Shane \"I fed your animals and watered the field while you were gone. You're all I have left—don't try to shut me out.$l\"/move Shane 5 0 1/warp Shane -100 -100/end",
+        "9948007/f Elliott 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Elliott 64 14 2/skippable/pause 600/speak Elliott \"Ah, my muse returns! Forgive the intrusion—I unlatched your window so I could watch the moonlight on your pillow.$l\"/move Elliott 0 1 2/speak Elliott \"I tended your crops and livestock in your absence. My devotion knows neither locks nor boundaries, @.$s\"/move Elliott -5 0 3/warp Elliott -100 -100/end",
+        "9948008/f Harvey 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Harvey 64 14 2/skippable/pause 600/speak Harvey \"@! I—I used a spare key I made from your clinic file. I needed to check your pulse while you slept to be sure you're safe.$s\"/move Harvey 0 1 2/speak Harvey \"I watered your crops and checked the barn so you wouldn't overwork yourself. Let me take care of everything... forever.$l\"/move Harvey 5 0 1/warp Harvey -100 -100/end",
+        "9948009/f Leah 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Leah 64 14 2/skippable/pause 600/speak Leah \"You caught me on your porch... I was just inside sketching you while your house was empty.$l\"/move Leah 0 1 2/speak Leah \"I watered your plants and fed your animals under the stars. Nobody in this valley cares for you the way I do.$s\"/move Leah -5 0 3/warp Leah -100 -100/end",
+        "9948010/f Maru 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Maru 64 14 2/skippable/pause 600/speak Maru \"Oh! Don't mind the small device on your doorknob—I built a silent tumbler decoder so I could visit you after midnight.$h\"/move Maru 0 1 2/speak Maru \"I automated your watering and checked your animals' vitals while waiting. You can't hide from me, @.$l\"/move Maru 5 0 1/warp Maru -100 -100/end",
+        "9948011/f Penny 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Penny 64 14 2/skippable/pause 600/speak Penny \"@... please don't be mad that I slipped inside your house. It's so warm in your bedroom compared to the trailer.$s\"/move Penny 0 1 2/speak Penny \"I tidied up, watered your crops, and fed your animals so you'd never want me to leave. Say I can stay tonight.$l\"/move Penny -5 0 3/warp Penny -100 -100/end",
+        "9948012/f Emily 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Emily 64 14 2/skippable/pause 600/speak Emily \"Our auras pulled me straight through your unlocked window tonight, @! I was just standing by your bed listening to your dreams.$h\"/move Emily 0 1 2/speak Emily \"I watered your crops and sang to your animals in the dark. Our souls are bound together now—there's no escape.$l\"/move Emily 5 0 1/warp Emily -100 -100/end"
+      }
+    }
+  ]
+}
