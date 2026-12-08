@@ -1,0 +1,37 @@
+name: Build & Package Yandere Valley Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Organize & Validate Mod Files
+        run: |
+          mkdir -p "[CP] YandereValley"
+          MANIFEST=$(find . -maxdepth 3 -name "manifest.json" | head -n 1)
+          CONTENT=$(find . -maxdepth 3 -name "content.json" | head -n 1)
+          if [ -z "$MANIFEST" ] || [ -z "$CONTENT" ]; then
+            echo "Error: manifest.json or content.json not found!"
+            exit 1
+          fi
+          [ "$MANIFEST" != "./[CP] YandereValley/manifest.json" ] && cp "$MANIFEST" "[CP] YandereValley/manifest.json"
+          [ "$CONTENT" != "./[CP] YandereValley/content.json" ] && cp "$CONTENT" "[CP] YandereValley/content.json"
+          python3 -m json.tool "[CP] YandereValley/manifest.json" > /dev/null
+          python3 -m json.tool "[CP] YandereValley/content.json" > /dev/null
+
+      - name: Package mod into ZIP
+        run: |
+          zip -r "CP_YandereValley.zip" "[CP] YandereValley"
+
+      - name: Upload Mod ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: YandereValley-Android-Mod
+          path: CP_YandereValley.zip
