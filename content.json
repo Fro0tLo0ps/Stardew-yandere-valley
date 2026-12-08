@@ -1,48 +1,657 @@
 {
   "Format": "2.8.0",
   "ConfigSchema": {
-    "RequiredHearts": {
-      "AllowValues": "5, 6, 7, 8",
-      "Default": "7"
+    "EnableBedsideGifts": {
+      "AllowValues": "true, false",
+      "Default": "true"
     }
   },
   "Changes": [
     {
-      "LogName": "Dark Yandere Dialogue - All Marriage Candidates",
+      "LogName": "Breakup Denial & Wilted Bouquet Refusal Dialogue (0-2 Hearts)",
       "Action": "EditData",
       "Target": "Characters/Dialogue/Abigail, Characters/Dialogue/Alex, Characters/Dialogue/Elliott, Characters/Dialogue/Emily, Characters/Dialogue/Harvey, Characters/Dialogue/Leah, Characters/Dialogue/Maru, Characters/Dialogue/Penny, Characters/Dialogue/Sam, Characters/Dialogue/Sebastian, Characters/Dialogue/Shane, Characters/Dialogue/Haley",
       "Entries": {
-        "Mon": "You left your front door unlocked last night, @. Don't worry... I locked it for you after I finished watching you sleep.$s",
-        "Tue": "Your crops looked a little dry around 2:00 AM, so I watered a few rows before you woke up. You don't need anyone else helping you.$l",
-        "Wed": "I checked on your animals before dawn. They're so quiet when you're asleep... almost as quiet as you are.$h",
-        "Thu": "I saw someone else walking toward your farm yesterday. I made sure they understood you already belong to me.$a",
-        "Fri": "The floorboards near your bed creak on the third step from the door. Funny the things you learn when you visit every night.$s",
-        "Sat": "You don't need to lock your windows, @. If I want to see you at midnight, a latch won't stop me.$l",
-        "Sun": "I swept the dirt off your porch at 3:00 AM and left something by your bed. Tell me you felt me there.$h",
-        "spring_12": "Keep your eyes on me today, @. If you look at anyone else in town, I'll follow you home tonight and remind you who you belong to.$a",
-        "fall_27": "Everyone else thinks Spirit's Eve is scary, but nothing in that maze is half as obsessive as me waiting outside your farmhouse window.$l"
-      },
-      "When": {
-        "Hearts:{{TargetWithoutPath}}": "{{Range: {{RequiredHearts}}, 14}}"
+        "AcceptGift_(O)277": "A wilted bouquet...? Tear it up all you want, @—you don't get to decide when we're finished. I'll still be outside your window tonight.$a",
+        "breakUp": "No... no, you're just confused, @. Give me a day or two and you'll remember that you belong with me.$s",
+        "divorced": "Signing papers at Lewis's house doesn't change anything, @. I still have a copy of your farmhouse key.$a"
       }
     },
     {
-      "LogName": "Late Night Farm Break-In Events",
+      "LogName": "Relentless Pursuit Trigger After Wilted Bouquet",
       "Action": "EditData",
-      "Target": "Data/Events/Farm",
+      "Target": "Data/TriggerActions",
       "Entries": {
-        "9948001/f Abigail 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Abigail 64 14 2/skippable/pause 600/emote Abigail 8/speak Abigail \"@... you're back late. I was just inside your house checking your bedside drawer. Your lock is way too easy to pick.$s\"/move Abigail 0 1 2/speak Abigail \"I watered your crops and fed the animals so you wouldn't be tired. Now go inside... I'll be watching from the trees.$l\"/move Abigail -5 0 3/warp Abigail -100 -100/playSound doorClose/end",
-        "9948002/f Sebastian 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Sebastian 64 14 2/skippable/pause 600/emote Sebastian 40/speak Sebastian \"You weren't in bed when I climbed through your window ten minutes ago, @. Don't scare me like that.$a\"/move Sebastian 0 1 2/speak Sebastian \"I already took care of the farm chores in the dark. Go to sleep... I'm not leaving your porch until morning.$l\"/move Sebastian 5 0 1/warp Sebastian -100 -100/end",
-        "9948003/f Haley 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Haley 64 14 2/skippable/pause 600/emote Haley 16/speak Haley \"There you are! I've been waiting inside your living room since midnight. Honestly, your spare key under the mat is pathetic.$h\"/move Haley 0 1 2/speak Haley \"I ruined my shoes watering your plants in the dark just so you'd think of me first thing tomorrow. Goodnight, @.$l\"/move Haley -5 0 3/warp Haley -100 -100/end",
-        "9948004/f Alex 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Alex 64 14 2/skippable/pause 600/speak Alex \"Hey, @. Don't freak out—I slipped the latch on your back window to make sure nobody else was in your house.$a\"/move Alex 0 1 2/speak Alex \"I hauled water and checked your barn while I waited. Nobody protects what's theirs like I do.$l\"/move Alex 5 0 1/warp Alex -100 -100/end",
-        "9948005/f Sam 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Sam 64 14 2/skippable/pause 600/speak Sam \"Whoa, you caught me coming out your front door... I was just listening to you breathe for a bit, okay?$s\"/move Sam 0 1 2/speak Sam \"I watered your garden and fed the animals before you got back. Don't tell anyone I have a copy of your house key.$l\"/move Sam -5 0 3/warp Sam -100 -100/end",
-        "9948006/f Shane 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Shane 64 14 2/skippable/pause 600/speak Shane \"...Yeah, I broke into your place again. Sitting on the edge of your bed is the only time my head stays quiet, @.$s\"/move Shane 0 1 2/speak Shane \"I fed your animals and watered the field while you were gone. You're all I have left—don't try to shut me out.$l\"/move Shane 5 0 1/warp Shane -100 -100/end",
-        "9948007/f Elliott 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Elliott 64 14 2/skippable/pause 600/speak Elliott \"Ah, my muse returns! Forgive the intrusion—I unlatched your window so I could watch the moonlight on your pillow.$l\"/move Elliott 0 1 2/speak Elliott \"I tended your crops and livestock in your absence. My devotion knows neither locks nor boundaries, @.$s\"/move Elliott -5 0 3/warp Elliott -100 -100/end",
-        "9948008/f Harvey 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Harvey 64 14 2/skippable/pause 600/speak Harvey \"@! I—I used a spare key I made from your clinic file. I needed to check your pulse while you slept to be sure you're safe.$s\"/move Harvey 0 1 2/speak Harvey \"I watered your crops and checked the barn so you wouldn't overwork yourself. Let me take care of everything... forever.$l\"/move Harvey 5 0 1/warp Harvey -100 -100/end",
-        "9948009/f Leah 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Leah 64 14 2/skippable/pause 600/speak Leah \"You caught me on your porch... I was just inside sketching you while your house was empty.$l\"/move Leah 0 1 2/speak Leah \"I watered your plants and fed your animals under the stars. Nobody in this valley cares for you the way I do.$s\"/move Leah -5 0 3/warp Leah -100 -100/end",
-        "9948010/f Maru 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Maru 64 14 2/skippable/pause 600/speak Maru \"Oh! Don't mind the small device on your doorknob—I built a silent tumbler decoder so I could visit you after midnight.$h\"/move Maru 0 1 2/speak Maru \"I automated your watering and checked your animals' vitals while waiting. You can't hide from me, @.$l\"/move Maru 5 0 1/warp Maru -100 -100/end",
-        "9948011/f Penny 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Penny 64 14 2/skippable/pause 600/speak Penny \"@... please don't be mad that I slipped inside your house. It's so warm in your bedroom compared to the trailer.$s\"/move Penny 0 1 2/speak Penny \"I tidied up, watered your crops, and fed your animals so you'd never want me to leave. Say I can stay tonight.$l\"/move Penny -5 0 3/warp Penny -100 -100/end",
-        "9948012/f Emily 1750/t 2200 2600": "nightTime/64 15/farmer 64 17 0 Emily 64 14 2/skippable/pause 600/speak Emily \"Our auras pulled me straight through your unlocked window tonight, @! I was just standing by your bed listening to your dreams.$h\"/move Emily 0 1 2/speak Emily \"I watered your crops and sang to your animals in the dark. Our souls are bound together now—there's no escape.$l\"/move Emily 5 0 1/warp Emily -100 -100/end"
+        "Fro0tLo0ps.YandereValley_RefuseBreakup": {
+          "Id": "Fro0tLo0ps.YandereValley_RefuseBreakup",
+          "Trigger": "GiftedItem",
+          "Condition": "ITEM_ID Input (O)277",
+          "Actions": [
+            "AddFriendshipPoints Target 500",
+            "AddMail Current Fro0tLo0ps.YandereValley_BreakupDenial"
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Stage 1 Dialogue (3-5 Hearts) - Subtle Lingering & Everyday Small Talk",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail, Characters/Dialogue/Alex, Characters/Dialogue/Elliott, Characters/Dialogue/Emily, Characters/Dialogue/Harvey, Characters/Dialogue/Leah, Characters/Dialogue/Maru, Characters/Dialogue/Penny, Characters/Dialogue/Sam, Characters/Dialogue/Sebastian, Characters/Dialogue/Shane, Characters/Dialogue/Haley",
+      "Entries": {
+        "Mon": "Oh, hey @! Funny running into you here... I definitely wasn't waiting near the farm path to see which way you'd walk today.$h",
+        "Tue": "How's the farm treating you this week, @? You always look like you have everything under control—I catch myself watching you work from the road.$l",
+        "Wed": "You always head into town around the same time, don't you? I've started memorizing your routine.$l",
+        "Thu": "Grabbing supplies in town today? Let me know if you ever want company while you run errands... I'm always free for you.$h",
+        "Fri": "Whenever you're out late in the mines or by the river, I find myself walking past your farm gate just to make sure you made it home.$s",
+        "Sat": "Weekends used to feel pretty slow around Pelican Town before you moved in. Now I spend half my Saturday hoping we'll cross paths.$l",
+        "Sun": "Quiet Sunday, huh? I took a long walk past the Bus Stop earlier just in case you decided to head into town.$h",
+        "Rain": "Rainy days make the whole valley feel empty... which makes me want to check on you even more.$s"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "3, 4, 5"
+      }
+    },
+    {
+      "LogName": "Stage 2 Dialogue (6-8 Hearts) - Possessiveness & Everyday Check-Ins",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail, Characters/Dialogue/Alex, Characters/Dialogue/Elliott, Characters/Dialogue/Emily, Characters/Dialogue/Harvey, Characters/Dialogue/Leah, Characters/Dialogue/Maru, Characters/Dialogue/Penny, Characters/Dialogue/Sam, Characters/Dialogue/Sebastian, Characters/Dialogue/Shane, Characters/Dialogue/Haley",
+      "Entries": {
+        "Mon": "Morning, @. You're up early—I already walked past your mailbox twenty minutes ago just to see if your porch light was on.$h",
+        "Tue": "You looked exhausted yesterday, @. Try not to overwork yourself on the farm... someone out there is looking out for you.$l",
+        "Wed": "Have you eaten anything decent today, or have you been running around the valley since sunrise? Don't make me bring lunch straight to your door.$s",
+        "Thu": "I saw someone else standing way too close to you in town yesterday.#$q 994812/994813#You weren't thinking about replacing me, were you?#$r 994812 30 Thu_Loyal#Never. You're the only one I care about.#$r 994813 -25 Thu_Jealous#I can talk to whoever I want.",
+        "Thu_Loyal": "Good... Keep saying that. Hearing you say you're mine is the only thing keeping me calm.$l",
+        "Thu_Jealous": "...Fine. Keep talking to them. Just don't be surprised if they suddenly decide to stay far away from your farm.$a",
+        "Fri": "Everyone at the Saloon tonight will be talking about town gossip, while all I can think about is whether you're alone on your farm.$l",
+        "Sat": "I walked right up to your porch window last night just to see if your lamp was still on, @.$s",
+        "Sun": "Promise me you'll take it easy today, @. If you disappear into the mines all afternoon without telling me, I'll come looking for you.$a",
+        "Rain": "You're soaked from the rain! Come stand closer—I hate thinking about you walking around in this weather all by yourself.$l"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "6, 7, 8"
+      }
+    },
+    {
+      "LogName": "Stage 3 Dialogue (9-11 Hearts) - Farmhouse Break-Ins & Sleep Watching",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail, Characters/Dialogue/Alex, Characters/Dialogue/Elliott, Characters/Dialogue/Emily, Characters/Dialogue/Harvey, Characters/Dialogue/Leah, Characters/Dialogue/Maru, Characters/Dialogue/Penny, Characters/Dialogue/Sam, Characters/Dialogue/Sebastian, Characters/Dialogue/Shane, Characters/Dialogue/Haley",
+      "Entries": {
+        "Mon": "You left your front door unlocked last night, @. I stood by your bed for an hour listening to you breathe.$s#$q 994810/994811#Tell me you don't mind when I break in while you're asleep.#$r 994810 30 Mon_Like#I like knowing you're watching over me.#$r 994811 -20 Mon_Fear#That's creepy. Stay out of my house.",
+        "Mon_Like": "I knew you'd understand... Nobody else in Pelican Town loves you enough to guard your sleep like I do.$l",
+        "Mon_Fear": "Locking the door won't change anything, @. You already let me into your heart—you can't shut me out now.$a",
+        "Tue": "I can't even focus on my normal hobbies anymore, @. Every time I close my eyes, I just picture the inside of your bedroom.$l",
+        "Wed": "You're so quiet when you're fast asleep, @... almost like a doll that can't ever run away.$h",
+        "Thu": "If you ever feel lonely in that big farmhouse at night, just remember—I'm usually a lot closer than you think.$h",
+        "Fri": "The floorboards near your bed creak on the third step from the door. Funny what you learn when you sneak inside every night.$s",
+        "Sat": "I don't care what anyone else in Pelican Town says about me. As long as I get to see you every day—and every night—nothing else matters.$l",
+        "Sun": "Did you check your mailbox this morning, @? Funny how things just seem to take care of themselves while you're asleep.$h",
+        "Rain": "Thunderstorms always make it easier to slip up onto your porch without anyone hearing my footsteps.$l",
+        "AcceptGift_(O)StardropTea": "You're giving this to me...? Careful, @—if you keep spoiling me like this, I'll never leave your house again.$l",
+        "AcceptGift_Positive": "You remembered what I like... I'm keeping this right beside my pillow so it reminds me of you.$l",
+        "dating": "Now that we're together, there's no going back. If anyone else even looks at you, I'll handle it myself.$l"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "9, 10, 11"
+      }
+    },
+    {
+      "LogName": "Stage 4 Dialogue (12-14 Hearts) - Full-Blown Marriage Obsession",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail, Characters/Dialogue/Alex, Characters/Dialogue/Elliott, Characters/Dialogue/Emily, Characters/Dialogue/Harvey, Characters/Dialogue/Leah, Characters/Dialogue/Maru, Characters/Dialogue/Penny, Characters/Dialogue/Sam, Characters/Dialogue/Sebastian, Characters/Dialogue/Shane, Characters/Dialogue/Haley",
+      "Entries": {
+        "Mon": "I watched you sleep from 1:00 AM until sunrise again, @. Now that you live under my roof, I never have to pick your lock to stare at you.$l",
+        "Tue": "You don't ever need to leave the farm without me anymore, @. Everything outside that gate is just a distraction.$h",
+        "Wed": "I counted every minute you spent in town yesterday. Next time you take that long to come home, I'm coming to drag you back myself.$a",
+        "Thu": "Sometimes I stand at the foot of our bed holding my breath just to make sure you're still mine. You'll never leave me, right, @?$s",
+        "Fri": "I hid all our spare house keys this morning. Not because I don't trust you... I just like knowing nobody else can ever walk through that door.$l",
+        "Sat": "Even at fourteen hearts, it still doesn't feel close enough. If I could lock the whole valley out and keep you inside forever, I would.$l",
+        "Sun": "I spent all night sitting beside your pillow listening to the wind outside. Everything you need is right here with me.$h",
+        "Rain": "Rain like this is my favorite—it keeps the rest of the town indoors so I have you completely to myself.$l",
+        "spring_12": "Keep your eyes glued to me at the festival today, @. Even married, if anyone looks at you too long, I'll handle them tonight.$a",
+        "fall_27": "Everyone else thinks Spirit's Eve is scary, but nothing in that maze compares to how completely you belong to me now.$l"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "12, 13, 14"
+      }
+    },
+    {
+      "LogName": "Festival Obsession Dialogue - Flower Dance (Spring 24)",
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring24",
+      "Entries": {
+        "Abigail": "Don't even think about asking anyone else to dance today, @. You're dancing with me—or nobody at all.$a",
+        "Sebastian": "I only showed up to this stupid dance to make sure nobody else asks you to be their partner, @.$a",
+        "Haley": "Everyone's staring at the Flower Queen crown, while all I care about is keeping other people away from you during the dance, @.$l",
+        "Alex": "You're my dance partner today, @. Anyone else who tries to cut in is going to regret it.$a",
+        "Sam": "Forget rehearsing the steps—I'm just standing right beside you so nobody else gets a chance to ask you to dance, @.$l",
+        "Shane": "...I hate crowds, @, so you'd better dance with me instead of making me watch you stand next to someone else.$s",
+        "Elliott": "Today's floral waltz belongs exclusively to the two of us, @. Let no rival dare request your hand.$l",
+        "Harvey": "I've been watching the crowd all morning to make sure nobody tries to partner up with you before I ask, @.$s",
+        "Leah": "Stay right next to me near the flowers, @—I don't want anyone else pulling you into the dance line.$l",
+        "Maru": "Statistically, you're 100% obligated to be my Flower Dance partner today, @. I already eliminated the other variables.$h",
+        "Penny": "Please say you'll dance with me, @... I couldn't bear watching you hold someone else's hands out there.$s",
+        "Emily": "Our auras are already synced for the Flower Dance, @! Anyone else stepping between us would ruin the harmony.$a"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Festival Obsession Dialogue - Luau (Summer 11) & Moonlight Jellies (Summer 28)",
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer11, Data/Festivals/summer28",
+      "Entries": {
+        "Abigail": "Forget the festival crowd, @—come stand in the dark down by the water with me where nobody can interrupt us.$l",
+        "Sebastian": "Watching the ocean at night is better when it's just the two of us... let's slip away from the rest of the town, @.$l",
+        "Haley": "Everyone's distracted by the ocean right now. Stay right beside me so nobody else tries to talk to you, @.$l",
+        "Alex": "Stick close to me on the beach tonight, @. Too many people are crowding around your side.$a",
+        "Sam": "Once the festival wraps up, I'm walking you straight back to your farmhouse door—no arguments, @.$h",
+        "Shane": "...Too many people talking at once. Stay right here next to me so I don't lose sight of you in the dark, @.$s",
+        "Elliott": "The lantern light upon the waves pales beside having you captive at my side tonight, @.$l",
+        "Harvey": "Stay away from the edge of the pier, @—in fact, just stay right next to me all evening so I know you're safe.$s",
+        "Leah": "I brought my sketchbook, though I've only been drawing you standing in the lantern glow, @.$l",
+        "Maru": "Even in low visibility on the beach, I never lose track of where you're standing, @.$h",
+        "Penny": "I'm so glad you're standing next to me tonight, @... I was worried someone else would pull you away.$s",
+        "Emily": "The ocean glow binds our spirits even tighter tonight, @. You're never leaving my side.$l"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Festival Obsession Dialogue - Stardew Fair (Fall 16), Spirit's Eve (Fall 27) & Winter Star (Winter 25)",
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall16, Data/Festivals/fall27, Data/Festivals/winter25",
+      "Entries": {
+        "Abigail": "If you walk into that haunted maze without me, @, I'm cornering you in the dead end and keeping you there all night.$h",
+        "Sebastian": "The dark corners of this festival make it way too easy to pull you away from everyone else, @.$l",
+        "Haley": "I don't care about festival prizes or secret gifts—you're the only thing in Pelican Town that belongs to me, @.$l",
+        "Alex": "Stay out of the crowds unless you're holding onto me, @. I'm watching everyone who looks your way.$a",
+        "Sam": "Hey, let's ditch the square and head back to your farmhouse early—I already know where your spare key is.$h",
+        "Shane": "...Everyone's celebrating while I'm just counting the minutes until I can follow you back to your farm, @.$s",
+        "Elliott": "Amidst autumn shadows and winter frost alike, my obsession with you burns unchecked, @.$l",
+        "Harvey": "Please don't wander off alone during the festival, @—my nerves can't handle losing sight of you for even a minute.$s",
+        "Leah": "Even surrounded by the whole town, I only have eyes for you, @... and I'm walking you home tonight.$l",
+        "Maru": "I've been logging every villager who spoke to you at today's festival, @. You only need to talk to me.$h",
+        "Penny": "No matter what season it is, @, all I ever wish for is having you all to myself.$s",
+        "Emily": "The festival lanterns reveal what's already written in the stars, @—you belong body and soul to me.$l"
+      },
+      "When": {
+        "Hearts:{{TargetWithoutPath}}": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - All 12 Candidates",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail",
+      "Entries": {
+        "Tue_2": "I tried playing Journey of the Prairie King earlier, @, but I kept losing because I was staring out the window waiting for you to walk past Pierre's.$l",
+        "Sat_2": "I've been practicing with my sword behind the graveyard... just in case anyone in town ever tries to get between us.$h"
+      },
+      "When": {
+        "Hearts:Abigail": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Sebastian",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Sebastian",
+      "Entries": {
+        "Tue_2": "I was supposed to be coding freelance work all morning, @, but I spent two hours watching your farm path from the mountain ridge instead.$s",
+        "Sat_2": "People think I stay in my basement because I hate everyone... mostly I just don't want to talk to anyone who isn't you.$l"
+      },
+      "When": {
+        "Hearts:Sebastian": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Haley",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Haley",
+      "Entries": {
+        "Tue_2": "I cleaned out my darkroom yesterday, @. Half the photos I developed were candid shots of you walking through town without noticing me.$h",
+        "Sat_2": "Honestly, I don't even care about shopping trips to Zuzu City anymore. Watching you work on your farm is way better.$l"
+      },
+      "When": {
+        "Hearts:Haley": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Alex",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Alex",
+      "Entries": {
+        "Tue_2": "I did an extra hundred pushups this morning, @. If anyone ever messes with you, I want to be ready to handle them myself.$a",
+        "Sat_2": "I used to toss my gridball around just to pass the time, now I mostly stand outside my house waiting for you to walk by.$l"
+      },
+      "When": {
+        "Hearts:Alex": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Sam",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Sam",
+      "Entries": {
+        "Tue_2": "I tried writing a new song on my guitar last night, @, and every single lyric ended up being about watching your bedroom window.$h",
+        "Sat_2": "Sebastian asked why I keep ditching band practice early... I didn't tell him it's because I like walking past your farm at sunset.$l"
+      },
+      "When": {
+        "Hearts:Sam": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Shane",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Shane",
+      "Entries": {
+        "Tue_2": "I finished my shift at JojaMart early and walked straight toward your farm fence instead of the Saloon. You're a worse habit than anything else, @.$s",
+        "Sat_2": "Even the chickens at Marnie's seem to recognize your footsteps now... probably because I talk about you every morning.$l"
+      },
+      "When": {
+        "Hearts:Shane": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Elliott",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Elliott",
+      "Entries": {
+        "Tue_2": "My novel has stalled on chapter four, @—every page I write somehow turns into a detailed description of your eyes.$l",
+        "Sat_2": "The ocean waves used to calm my thoughts, yet lately I find myself walking inland toward your porch every single evening.$s"
+      },
+      "When": {
+        "Hearts:Elliott": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Harvey",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Harvey",
+      "Entries": {
+        "Tue_2": "I reorganized the clinic patient files twice today just so your chart stays right on top of my desk, @.$s",
+        "Sat_2": "I barely touched my model airplanes this week... listening to the quiet outside your farm gate has become my favorite pastime.$l"
+      },
+      "When": {
+        "Hearts:Harvey": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Leah",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Leah",
+      "Entries": {
+        "Tue_2": "I started carving a new driftwood sculpture this morning, @, and without even realizing it I shaped it to look just like you.$l",
+        "Sat_2": "Foraging in Cindersap Forest always brings me right up to your south fence... I linger there longer than I probably should.$s"
+      },
+      "When": {
+        "Hearts:Leah": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Maru",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Maru",
+      "Entries": {
+        "Tue_2": "I calibrated a long-range acoustic sensor on my workbench last night—turns out I can hear your farmhouse door latch from the mountain path.$h",
+        "Sat_2": "Dad asked what project I've been logging so many late-night notes on. I didn't tell him it's a timetable of your daily movements, @.$l"
+      },
+      "When": {
+        "Hearts:Maru": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Penny",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Penny",
+      "Entries": {
+        "Tue_2": "I was reading by the river earlier, @, though I didn't turn a single page once I spotted you walking across town.$s",
+        "Sat_2": "Sometimes I wish I didn't have to go back to the trailer at night... your farmhouse feels so much more like home to me.$l"
+      },
+      "When": {
+        "Hearts:Penny": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Character-Specific Everyday Yandere Lines - Emily",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Emily",
+      "Entries": {
+        "Tue_2": "I was tailoring a new jacket this morning, @, and I accidentally stitched your initials inside the lining.$h",
+        "Sat_2": "My crystals vibrate every time you step off your farm property... it's like my whole room knows where you are.$l"
+      },
+      "When": {
+        "Hearts:Emily": "{{Range: 4, 14}}"
+      }
+    },
+    {
+      "LogName": "Concerned Townspeople & Family Dialogue - Checking In On The Farmer",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Lewis, Characters/Dialogue/Gus, Characters/Dialogue/Robin, Characters/Dialogue/Demetrius, Characters/Dialogue/Caroline, Characters/Dialogue/Pierre, Characters/Dialogue/Marnie, Characters/Dialogue/Pam, Characters/Dialogue/Jodi, Characters/Dialogue/Evelyn",
+      "Entries": {
+        "Mon": "Hold on a second, @... People around Pelican Town have been talking about how intensely someone has been watching your farm lately.$s#$q 994820/994821#Are you doing alright? Do you need help keeping them away from your house?#$r 994820 20 Worry_Help#Honestly, it's getting unsettling. Keep an eye out for me.#$r 994821 0 Worry_Fine#I appreciate you checking, but I have it under control.",
+        "Worry_Help": "Say no more, @. I'll start walking past the Bus Stop road after dark—if anyone tries sneaking onto your property, you let me know right away.$a",
+        "Worry_Fine": "Alright, if you're sure... Just promise me you'll keep your doors locked at night and come straight to town if anything happens.$s",
+        "Thu": "You look a little tired today, @. Have you been getting any sleep, or is someone still lingering outside your farm gate at night?$s",
+        "Sat": "If you ever feel cornered or uncomfortable in town, @, just come stand by my counter—nobody's going to bother you while I'm around.$h"
+      },
+      "When": {
+        "Hearts:Abigail, Hearts:Alex, Hearts:Elliott, Hearts:Emily, Hearts:Harvey, Hearts:Leah, Hearts:Maru, Hearts:Penny, Hearts:Sam, Hearts:Sebastian, Hearts:Shane, Hearts:Haley": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Family-Specific Concerned Lines - Caroline, Robin, Marnie, Pam",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Caroline",
+      "Entries": {
+        "Wed": "Abigail hasn't been sleeping at night lately, @—she just stares out toward the farm path. Please tell me she isn't bothering you at your house.$s"
+      },
+      "When": {
+        "Hearts:Abigail": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Family-Specific Concerned Lines - Robin",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Robin",
+      "Entries": {
+        "Wed": "I'm honestly worried about how obsessed Sebastian and Maru have gotten with your schedule, @. If you ever want me to reinforce your farmhouse deadbolt, just say the word.$s"
+      },
+      "When": {
+        "Hearts:Sebastian, Hearts:Maru": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Family-Specific Concerned Lines - Marnie",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Marnie",
+      "Entries": {
+        "Wed": "Shane keeps sneaking out past midnight toward your north fence, @... Is everything okay over at your farmhouse? Do you need Lewis to talk to him?$s"
+      },
+      "When": {
+        "Hearts:Shane": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Family-Specific Concerned Lines - Pam",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Pam",
+      "Entries": {
+        "Wed": "Look, kid, Penny's my daughter and I love her, but the way she talks about you nonstop is starting to spook even me. You safe over there?$s"
+      },
+      "When": {
+        "Hearts:Penny": "{{Range: 6, 14}}"
+      }
+    },
+    {
+      "LogName": "Morning Mailbox Notes - Chore Help, Town Warnings, Missing Reports & Breakup Denial",
+      "Action": "EditData",
+      "Target": "Data/Mail",
+      "Entries": {
+        "Fro0tLo0ps.YandereValley_ChoreNote": "Dear @,^Your soil looked dry around 2:00 AM and your animals were restless in the dark, so I watered your rows and refilled their feed before dawn.^You don't need to know who wrote this—just know someone is always watching over your farm while you sleep.^[#]An Unsigned Note In Your Mailbox",
+        "Fro0tLo0ps.YandereValley_NightGift": "Dear @,^I finished watering your crops and checking on your animals before slipping inside your farmhouse to watch you sleep.^I left these in your mailbox on my way out before sunrise. Don't bother locking your door tonight.^%item id (O)395 2 (O)769 3 %%[#]A Folded Note Left Before Dawn",
+        "Fro0tLo0ps.YandereValley_TownWarning": "Dear @,^Several folks in Pelican Town—including Robin, Gus, and Marlon—have noticed someone lingering outside your farmhouse after midnight and following you through town.^If you feel unsafe or need help setting boundaries, stop by my house or the Adventurer's Guild anytime. Keep your windows latched tonight.^- Mayor Lewis^[#]A Concerned Note From Mayor Lewis",
+        "Fro0tLo0ps.YandereValley_MissingReport": "Dear @,^Robin noticed your farmhouse bed was empty all night and your front door was left wide open! Where did you disappear to after midnight?^If someone in town kept you locked inside their room against your will, come speak to me immediately!^- Mayor Lewis^[#]Urgent: Where Were You Last Night?",
+        "Fro0tLo0ps.YandereValley_BreakupDenial": "Dear @,^Did you really think handing me a wilted bouquet would make me leave you alone?^I stood outside your bedroom window from 1:00 AM until dawn just to remind myself you're still mine. You can't get rid of me that easily.^[#]An Unsigned Crumpled Letter"
+      }
+    },
+    {
+      "LogName": "Deliver Secret Chore, Gift, Town Warning & Abduction Aftermath Mail",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "Fro0tLo0ps.YandereValley_SendChoreNote": {
+          "Id": "Fro0tLo0ps.YandereValley_SendChoreNote",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Current Any 1500, !PLAYER_HAS_MAIL Current Fro0tLo0ps.YandereValley_ChoreNote Any",
+          "Actions": [
+            "AddMail Current Fro0tLo0ps.YandereValley_ChoreNote"
+          ]
+        },
+        "Fro0tLo0ps.YandereValley_SendTownWarning": {
+          "Id": "Fro0tLo0ps.YandereValley_SendTownWarning",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Current Any 2000, !PLAYER_HAS_MAIL Current Fro0tLo0ps.YandereValley_TownWarning Any",
+          "Actions": [
+            "AddMail Current Fro0tLo0ps.YandereValley_TownWarning"
+          ]
+        },
+        "Fro0tLo0ps.YandereValley_SendNightGift": {
+          "Id": "Fro0tLo0ps.YandereValley_SendNightGift",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Current Any 2250, !PLAYER_HAS_MAIL Current Fro0tLo0ps.YandereValley_NightGift Any",
+          "Actions": [
+            "AddMail Current Fro0tLo0ps.YandereValley_NightGift"
+          ]
+        },
+        "Fro0tLo0ps.YandereValley_SendMissingReport": {
+          "Id": "Fro0tLo0ps.YandereValley_SendMissingReport",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Current Any 2500, !PLAYER_HAS_MAIL Current Fro0tLo0ps.YandereValley_MissingReport Any",
+          "Actions": [
+            "AddMail Current Fro0tLo0ps.YandereValley_MissingReport"
+          ]
+        }
+      },
+      "When": {
+        "EnableBedsideGifts": "true"
+      }
+    },
+    {
+      "LogName": "Stage 1 & 2 Cutscenes + Town Welfare + Town Abductions (10+ Hearts)",
+      "Action": "EditData",
+      "Target": "Data/Events/Town",
+      "Entries": {
+        "9948041/f Abigail 750/t 1000 1800": "none/22 55/farmer 25 55 1 Abigail 17 55 1/skippable/pause 400/move farmer 3 0 1/move Abigail 5 0 1/emote farmer 16/faceDirection farmer 3/speak Abigail \"Don't look so surprised, @. I saw you walk out your front door twenty minutes ago and followed you all the way into town.$h\"/move Abigail 2 0 1/speak Abigail \"I like knowing every single place you go... and who tries to talk to you.$l\"/end",
+        "9948042/f Sebastian 750/t 1000 1800": "none/22 55/farmer 25 55 1 Sebastian 17 55 1/skippable/pause 400/move farmer 3 0 1/move Sebastian 5 0 1/emote farmer 16/faceDirection farmer 3/speak Sebastian \"...Yeah, I followed you from the Bus Stop path. Staying out of sight behind the trees is easy when you know everyone's schedule.$s\"/move Sebastian 2 0 1/speak Sebastian \"Just keep walking. Pretend I'm your shadow—because I'm starting to hate being apart from you.$l\"/end",
+        "9948043/f Haley 750/t 1000 1800": "none/22 55/farmer 25 55 1 Haley 17 55 1/skippable/pause 400/move farmer 3 0 1/move Haley 5 0 1/emote farmer 16/faceDirection farmer 3/speak Haley \"Caught me! I've been trailing behind you since you left your farm gate. You really thought I wouldn't notice you heading into town?$h\"/move Haley 2 0 1/speak Haley \"Stay close to me today, @. I don't like sharing your attention with anyone else.$l\"/end",
+        "9948044/f Alex 750/t 1000 1800": "none/22 55/farmer 25 55 1 Alex 17 55 1/skippable/pause 400/move farmer 3 0 1/move Alex 5 0 1/emote farmer 16/faceDirection farmer 3/speak Alex \"Hey, @. I've been jogging twenty paces behind you since you left your porch—just making sure nobody bothers you on the road.$a\"/move Alex 2 0 1/speak Alex \"Wherever you go in Pelican Town, I'm right behind you.$l\"/end",
+        "9948045/f Sam 750/t 1000 1800": "none/22 55/farmer 25 55 1 Sam 17 55 1/skippable/pause 400/move farmer 3 0 1/move Sam 5 0 1/emote farmer 16/faceDirection farmer 3/speak Sam \"Hehe, busted! I spotted you leaving your farm and ducked behind the fences all the way into town.$h\"/move Sam 2 0 1/speak Sam \"I get restless when I don't know where you are, @. Let me tag along everywhere today.$l\"/end",
+        "9948046/f Shane 750/t 1000 1800": "none/22 55/farmer 25 55 1 Shane 17 55 1/skippable/pause 400/move farmer 3 0 1/move Shane 5 0 1/emote farmer 16/faceDirection farmer 3/speak Shane \"...Don't stare at me like that. I was waiting near your farm entrance and followed you into town.$s\"/move Shane 2 0 1/speak Shane \"Watching you walk ahead of me is the only thing keeping me grounded today, @.$l\"/end",
+        "9948047/f Elliott 750/t 1000 1800": "none/22 55/farmer 25 55 1 Elliott 17 55 1/skippable/pause 400/move farmer 3 0 1/move Elliott 5 0 1/emote farmer 16/faceDirection farmer 3/speak Elliott \"Aha! You sensed my footsteps behind you! I followed your trail from the farmstead so I could admire you from afar.$l\"/move Elliott 2 0 1/speak Elliott \"Every path you walk in this town leads back to me, @.$s\"/end",
+        "9948048/f Harvey 750/t 1000 1800": "none/22 55/farmer 25 55 1 Harvey 17 55 1/skippable/pause 400/move farmer 3 0 1/move Harvey 5 0 1/emote farmer 16/faceDirection farmer 3/speak Harvey \"@! Oh—I was just walking a few yards behind you from the farm road to monitor your stride and posture...$s\"/move Harvey 2 0 1/speak Harvey \"Please don't mind me following you around town today. I need to keep an eye on you.$l\"/end",
+        "9948049/f Leah 750/t 1000 1800": "none/22 55/farmer 25 55 1 Leah 17 55 1/skippable/pause 400/move farmer 3 0 1/move Leah 5 0 1/emote farmer 16/faceDirection farmer 3/speak Leah \"You turned around faster than I expected! I've been following you from the farm path, sketching how you move.$l\"/move Leah 2 0 1/speak Leah \"I like watching you when you think you're completely alone, @.$s\"/end",
+        "9948050/f Maru 750/t 1000 1800": "none/22 55/farmer 25 55 1 Maru 17 55 1/skippable/pause 400/move farmer 3 0 1/move Maru 5 0 1/emote farmer 16/faceDirection farmer 3/speak Maru \"Fascinating—you noticed me! I've been tracking your footsteps from the Bus Stop path at an exact ten-meter distance.$h\"/move Maru 2 0 1/speak Maru \"Collecting observation data on where you go in town is my favorite part of the day, @.$l\"/end",
+        "9948051/f Penny 750/t 1000 1800": "none/22 55/farmer 25 55 1 Penny 17 55 1/skippable/pause 400/move farmer 3 0 1/move Penny 5 0 1/emote farmer 16/faceDirection farmer 3/speak Penny \"Oh! I'm sorry if I startled you... I saw you leave your farm and couldn't stop myself from following behind you.$s\"/move Penny 2 0 1/speak Penny \"Just let me walk quietly behind you today, @. I hate being apart from you.$l\"/end",
+        "9948052/f Emily 750/t 1000 1800": "none/22 55/farmer 25 55 1 Emily 17 55 1/skippable/pause 400/move farmer 3 0 1/move Emily 5 0 1/emote farmer 16/faceDirection farmer 3/speak Emily \"I followed your energy trail all the way from your porch into town, @! You can't outwalk destiny.$h\"/move Emily 2 0 1/speak Emily \"I'll be watching you from across the square all afternoon.$l\"/end",
+
+        "9948061/f Abigail 1500/f Haley 750/t 1100 1900": "none/30 57/farmer 26 57 1 Abigail 31 57 1 Haley 33 57 3/skippable/pause 400/emote Abigail 12/speak Abigail \"Back off, Haley. I saw you trying to get @'s attention yesterday.$a\"/emote Haley 12/speak Haley \"Excuse me? @ can talk to whoever they want!$a\"/move Abigail 1 0 1/speak Abigail \"Touch @'s hand again and you'll regret it. @ is MINE—stay away from the farm.$a\"/faceDirection Abigail 3/speak Abigail \"Come on, @. Let's get away from her.$l\"/end",
+        "9948062/f Sebastian 1500/f Sam 750/t 1100 1900": "none/30 57/farmer 26 57 1 Sebastian 31 57 1 Sam 33 57 3/skippable/pause 400/emote Sebastian 12/speak Sebastian \"Sam, stop hanging around @'s farm. You're getting way too close.$a\"/emote Sam 8/speak Sam \"Whoa, chill out, Seb! We're just friends—$s\"/move Sebastian 1 0 1/speak Sebastian \"I don't care. @ belongs to me, not you. Keep your distance.$a\"/faceDirection Sebastian 3/speak Sebastian \"Don't waste your time talking to him, @.$l\"/end",
+        "9948063/f Haley 1500/f Leah 750/t 1100 1900": "none/30 57/farmer 26 57 1 Haley 31 57 1 Leah 33 57 3/skippable/pause 400/emote Haley 12/speak Haley \"I saw you gifting things to @ earlier, Leah. Don't play innocent.$a\"/emote Leah 8/speak Leah \"Haley, what's gotten into you? @ and I are just neighbors—$s\"/move Haley 1 0 1/speak Haley \"Not anymore. @ is mine, so stop trying to steal their attention.$a\"/faceDirection Haley 3/speak Haley \"Look at me instead, @. You don't need anyone else.$l\"/end",
+        "9948064/f Alex 1500/f Elliott 750/t 1100 1900": "none/30 57/farmer 26 57 1 Alex 31 57 1 Elliott 33 57 3/skippable/pause 400/emote Alex 12/speak Alex \"Hey, Elliott—quit reciting poetry to @ every time they walk past the beach.$a\"/emote Elliott 8/speak Elliott \"I beg your pardon? @ appreciates fine conversation—$s\"/move Alex 1 0 1/speak Alex \"Find another muse. @ is mine, and I'm not asking nicely twice.$a\"/faceDirection Alex 3/speak Alex \"Stick with me, @. I'll keep everyone else off your back.$l\"/end",
+        "9948065/f Sam 1500/f Abigail 750/t 1100 1900": "none/30 57/farmer 26 57 1 Sam 31 57 1 Abigail 33 57 3/skippable/pause 400/emote Sam 12/speak Sam \"Abby, seriously, stop inviting @ into the mines with you.$a\"/emote Abigail 12/speak Abigail \"Why do you care who I hang out with, Sam?$a\"/move Sam 1 0 1/speak Sam \"Because @ is mine! Back off and find someone else to bug.$a\"/faceDirection Sam 3/speak Sam \"You're only supposed to hang out with me, @.$l\"/end",
+        "9948066/f Shane 1500/f Harvey 750/t 1100 1900": "none/30 57/farmer 26 57 1 Shane 31 57 1 Harvey 33 57 3/skippable/pause 400/emote Shane 12/speak Shane \"Quit fussing over @ every time they walk past the clinic, Doc.$a\"/emote Harvey 8/speak Harvey \"Shane, I'm only checking on @'s health—$s\"/move Shane 1 0 1/speak Shane \"I'm the only one taking care of @ now. Stay out of our business.$a\"/faceDirection Shane 3/speak Shane \"Tell him you only need me, @.$l\"/end",
+        "9948067/f Elliott 1500/f Leah 750/t 1100 1900": "none/30 57/farmer 26 57 1 Elliott 31 57 1 Leah 33 57 3/skippable/pause 400/emote Elliott 12/speak Elliott \"Leah, you have been monopolizing @'s afternoons far too often lately.$a\"/emote Leah 8/speak Leah \"Elliott, are you seriously jealous over a cup of coffee?$s\"/move Elliott 1 0 1/speak Elliott \"@ belongs exclusively to me. Do not test my patience again.$a\"/faceDirection Elliott 3/speak Elliott \"Come, @—let us leave this petty competition behind.$l\"/end",
+        "9948068/f Harvey 1500/f Maru 750/t 1100 1900": "none/30 57/farmer 26 57 1 Harvey 31 57 1 Maru 33 57 3/skippable/pause 400/emote Harvey 12/speak Harvey \"Maru, please stop asking @ to help with your gadgets after clinic hours.$a\"/emote Maru 8/speak Maru \"Doctor Harvey? Why are you telling me who I can talk to?$s\"/move Harvey 1 0 1/speak Harvey \"Because @ is mine! Please... just stay away from them.$a\"/faceDirection Harvey 3/speak Harvey \"You're safe with me, @. Nobody else can have you.$l\"/end",
+        "9948069/f Leah 1500/f Elliott 750/t 1100 1900": "none/30 57/farmer 26 57 1 Leah 31 57 1 Elliott 33 57 3/skippable/pause 400/emote Leah 12/speak Leah \"I saw you lingering near @'s farm gate yesterday, Elliott.$a\"/emote Elliott 8/speak Elliott \"I was merely taking an evening stroll, my dear Leah—$s\"/move Leah 1 0 1/speak Leah \"Stroll somewhere else. @ is mine, and I won't let you get close.$a\"/faceDirection Leah 3/speak Leah \"Don't listen to him, @. You belong with me.$l\"/end",
+        "9948070/f Maru 1500/f Penny 750/t 1100 1900": "none/30 57/farmer 26 57 1 Maru 31 57 1 Penny 33 57 3/skippable/pause 400/emote Maru 12/speak Maru \"Penny, I noticed your friendship readings with @ climbing way too fast.$a\"/emote Penny 8/speak Penny \"M-Maru? Why are you tracking who @ talks to?$s\"/move Maru 1 0 1/speak Maru \"Because @ is mine! Find someone else to spend your afternoons with.$a\"/faceDirection Maru 3/speak Maru \"You don't need anyone else in town, @.$l\"/end",
+        "9948071/f Penny 1500/f Sam 750/t 1100 1900": "none/30 57/farmer 26 57 1 Penny 31 57 1 Sam 33 57 3/skippable/pause 400/emote Penny 12/speak Penny \"Sam, stop trying to pull @ away whenever we're talking in town.$a\"/emote Sam 8/speak Sam \"Whoa, Penny, I didn't mean anything by it—$s\"/move Penny 1 0 1/speak Penny \"Stay away from @. They're mine, and I'm not letting you take them from me.$a\"/faceDirection Penny 3/speak Penny \"Please stay with me, @... forever.$l\"/end",
+        "9948072/f Emily 1500/f Shane 750/t 1100 1900": "none/30 57/farmer 26 57 1 Emily 31 57 1 Shane 33 57 3/skippable/pause 400/emote Emily 12/speak Emily \"Shane, your aura has been hovering way too close to @'s lately.$a\"/emote Shane 8/speak Shane \"Give me a break, Emily, I was just talking to them—$s\"/move Emily 1 0 1/speak Emily \"Cut it out right now. @'s soul belongs only to me.$a\"/faceDirection Emily 3/speak Emily \"Come closer, @. Nobody else can have you.$l\"/end",
+
+        "9948121/f Lewis 500/t 0900 1600": "none/32 58/farmer 29 58 1 Lewis 33 58 3 Gus 33 57 3/skippable/pause 400/emote Lewis 40/speak Lewis \"Ah, @—thank goodness we caught you. Gus and I were just talking about you.$s\"/speak Gus \"Folks at the Saloon have noticed someone shadowing your every step in town and sneaking toward your farm after dark.$s\"/speak Lewis \"Do you need help handling them, @? Say the word and we'll keep a close watch on your property.$a\"/end",
+        "9948122/f Robin 500/t 0900 1600": "none/26 54/farmer 24 54 1 Robin 27 54 3/skippable/pause 400/emote Robin 16/speak Robin \"Hey, @! Hold up a minute—I spotted footprints right under your farmhouse window when I walked past the Bus Stop road this morning.$s\"/speak Robin \"If someone's obsession with you is crossing the line, I'll come over and install heavy iron deadbolts on all your doors free of charge. Just let me know if you need help.$a\"/end",
+
+        "9948161/f Abigail 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Abigail 28 55 2/skippable/pause 400/emote Abigail 16/move Abigail 0 3 2/speak Abigail \"Town square's completely empty after midnight, @. You're coming home with me right now.$a\"/globalFade/viewport -1000 -1000/changeLocation SeedShop/warp farmer 6 6/warp Abigail 6 8/faceDirection farmer 2/faceDirection Abigail 0/viewport 6 6 true/playSound doorClose/pause 500/speak Abigail \"Don't bother trying the bedroom door—I deadbolted it from the inside. You're staying in my room tonight.$l\"/end",
+        "9948162/f Sebastian 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Sebastian 28 55 2/skippable/pause 400/emote Sebastian 40/move Sebastian 0 3 2/speak Sebastian \"...Nobody's awake in town to see me take you home with me, @. Come on.$a\"/globalFade/viewport -1000 -1000/changeLocation SebastianRoom/warp farmer 5 6/warp Sebastian 5 8/faceDirection farmer 2/faceDirection Sebastian 0/viewport 5 6 true/playSound doorClose/pause 500/speak Sebastian \"Basement door's locked. It's just you and me all night.$l\"/end",
+        "9948163/f Haley 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Haley 28 55 2/skippable/pause 400/emote Haley 12/move Haley 0 3 2/speak Haley \"Caught you wandering town after ten, @! You're coming straight to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 5 6/warp Haley 5 8/faceDirection farmer 2/faceDirection Haley 0/viewport 5 6 true/playSound doorClose/pause 500/speak Haley \"I locked my bedroom door and hid the key. You're staying with me until morning.$l\"/end",
+        "9948164/f Alex 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Alex 28 55 2/skippable/pause 400/emote Alex 8/move Alex 0 3 2/speak Alex \"Streets are empty, @. Come on—you're staying in my room tonight where I can keep you safe.$a\"/globalFade/viewport -1000 -1000/changeLocation JoshHouse/warp farmer 14 5/warp Alex 14 7/faceDirection farmer 2/faceDirection Alex 0/viewport 14 5 true/playSound doorClose/pause 500/speak Alex \"I blocked the doorway. You're not leaving my sight tonight.$l\"/end",
+        "9948165/f Sam 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Sam 28 55 2/skippable/pause 400/emote Sam 16/move Sam 0 3 2/speak Sam \"Nobody's around in town now, @—you're coming back to my bedroom with me tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SamHouse/warp farmer 17 15/warp Sam 17 17/faceDirection farmer 2/faceDirection Sam 0/viewport 17 15 true/playSound doorClose/pause 500/speak Sam \"Door's locked and the key's in my pocket. You're staying with me all night.$l\"/end",
+        "9948166/f Shane 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Shane 28 55 2/skippable/pause 400/emote Shane 40/move Shane 0 3 2/speak Shane \"...Saloon's closed and nobody's watching. Come on, @, you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation AnimalShop/warp farmer 26 6/warp Shane 26 8/faceDirection farmer 2/faceDirection Shane 0/viewport 26 6 true/playSound doorClose/pause 500/speak Shane \"Door's locked. Don't try to leave—just stay here with me.$l\"/end",
+        "9948167/f Elliott 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Elliott 28 55 2/skippable/pause 400/emote Elliott 20/move Elliott 0 3 2/speak Elliott \"The town sleeps, @, and I shall let you slip from my grasp no longer. Come to my cabin.$a\"/globalFade/viewport -1000 -1000/changeLocation ElliottHouse/warp farmer 5 5/warp Elliott 5 7/faceDirection farmer 2/faceDirection Elliott 0/viewport 5 5 true/playSound doorClose/pause 500/speak Elliott \"The door is bolted shut. Tonight you belong exclusively to my company.$l\"/end",
+        "9948168/f Harvey 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Harvey 28 55 2/skippable/pause 400/emote Harvey 16/move Harvey 0 3 2/speak Harvey \"It's past curfew in town, @! I'm taking you straight upstairs to my apartment right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HarveyRoom/warp farmer 6 6/warp Harvey 6 8/faceDirection farmer 2/faceDirection Harvey 0/viewport 6 6 true/playSound doorClose/pause 500/speak Harvey \"I locked the stairwell door. You're staying right here under my supervision until sunrise.$l\"/end",
+        "9948169/f Leah 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Leah 28 55 2/skippable/pause 400/emote Leah 20/move Leah 0 3 2/speak Leah \"Town's completely deserted, @. Come on—you're spending the night locked inside my cabin.$a\"/globalFade/viewport -1000 -1000/changeLocation LeahHouse/warp farmer 6 6/warp Leah 6 8/faceDirection farmer 2/faceDirection Leah 0/viewport 6 6 true/playSound doorClose/pause 500/speak Leah \"Heavy oak deadbolt is latched. Stay right here with me until morning.$l\"/end",
+        "9948170/f Maru 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Maru 28 55 2/skippable/pause 400/emote Maru 32/move Maru 0 3 2/speak Maru \"Zero witnesses in Pelican Town at this hour, @. You're coming back to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ScienceHouse/warp farmer 7 5/warp Maru 7 7/faceDirection farmer 2/faceDirection Maru 0/viewport 7 5 true/playSound doorClose/pause 500/speak Maru \"Magnetic door lock engaged. You're staying in my room until sunrise.$l\"/end",
+        "9948171/f Penny 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Penny 28 55 2/skippable/pause 400/emote Penny 16/move Penny 0 3 2/speak Penny \"Please don't go back to your farm alone tonight, @... come stay locked in my room with me.$a\"/globalFade/viewport -1000 -1000/changeLocation Trailer/warp farmer 12 6/warp Penny 12 8/faceDirection farmer 2/faceDirection Penny 0/viewport 12 6 true/playSound doorClose/pause 500/speak Penny \"I locked the trailer door behind us. Please just stay with me until morning.$l\"/end",
+        "9948172/f Emily 2500/t 2200 2600": "nightTime/28 57/farmer 28 60 0 Emily 28 55 2/skippable/pause 400/emote Emily 20/move Emily 0 3 2/speak Emily \"The night sky brought us together in the square, @! You're staying in my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 16 5/warp Emily 16 7/faceDirection farmer 2/faceDirection Emily 0/viewport 16 5 true/playSound doorClose/pause 500/speak Emily \"My bedroom door is locked tight. Stay right here with me until dawn.$l\"/end"
+      }
+    },
+    {
+      "LogName": "Bus Stop Late-Night Abductions (10+ Hearts / 2500 pts) - East Farm Exit",
+      "Action": "EditData",
+      "Target": "Data/Events/BusStop",
+      "Entries": {
+        "9948181/f Abigail 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Abigail 14 21 2/skippable/pause 400/emote Abigail 16/move Abigail 0 3 2/speak Abigail \"Stepping off your farm after ten o'clock, @? Bad move—you're coming to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SeedShop/warp farmer 6 6/warp Abigail 6 8/faceDirection farmer 2/faceDirection Abigail 0/viewport 6 6 true/playSound doorClose/pause 500/speak Abigail \"Door's bolted from the inside. You're staying right here with me until sunrise.$l\"/end",
+        "9948182/f Sebastian 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Sebastian 14 21 2/skippable/pause 400/emote Sebastian 40/move Sebastian 0 3 2/speak Sebastian \"...I was already waiting by the Bus Stop for you to walk out, @. You're coming to my basement tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SebastianRoom/warp farmer 5 6/warp Sebastian 5 8/faceDirection farmer 2/faceDirection Sebastian 0/viewport 5 6 true/playSound doorClose/pause 500/speak Sebastian \"Door's locked. Nobody's taking you away from me tonight.$l\"/end",
+        "9948183/f Haley 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Haley 14 21 2/skippable/pause 400/emote Haley 12/move Haley 0 3 2/speak Haley \"I knew you'd walk past the Bus Stop tonight, @! You're coming straight back to my bedroom.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 5 6/warp Haley 5 8/faceDirection farmer 2/faceDirection Haley 0/viewport 5 6 true/playSound doorClose/pause 500/speak Haley \"I locked my door and pocketed the key. You're staying with me all night.$l\"/end",
+        "9948184/f Alex 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Alex 14 21 2/skippable/pause 400/emote Alex 8/move Alex 0 3 2/speak Alex \"Caught you right outside your farm gate, @. Come on—you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation JoshHouse/warp farmer 14 5/warp Alex 14 7/faceDirection farmer 2/faceDirection Alex 0/viewport 14 5 true/playSound doorClose/pause 500/speak Alex \"Doorway's blocked. You're staying right here until morning.$l\"/end",
+        "9948185/f Sam 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Sam 14 21 2/skippable/pause 400/emote Sam 16/move Sam 0 3 2/speak Sam \"Waiting by the Bus Stop paid off! You're coming back to my room with me tonight, @.$a\"/globalFade/viewport -1000 -1000/changeLocation SamHouse/warp farmer 17 15/warp Sam 17 17/faceDirection farmer 2/faceDirection Sam 0/viewport 17 15 true/playSound doorClose/pause 500/speak Sam \"Door's locked tight. You're hanging out with me all night.$l\"/end",
+        "9948186/f Shane 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Shane 14 21 2/skippable/pause 400/emote Shane 40/move Shane 0 3 2/speak Shane \"...You shouldn't be out by the Bus Stop this late, @. You're coming to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation AnimalShop/warp farmer 26 6/warp Shane 26 8/faceDirection farmer 2/faceDirection Shane 0/viewport 26 6 true/playSound doorClose/pause 500/speak Shane \"Door's locked. Stay right here with me until morning.$l\"/end",
+        "9948187/f Elliott 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Elliott 14 21 2/skippable/pause 400/emote Elliott 20/move Elliott 0 3 2/speak Elliott \"Intercepted right at the crossroads, @! Tonight you are coming to my cabin.$a\"/globalFade/viewport -1000 -1000/changeLocation ElliottHouse/warp farmer 5 5/warp Elliott 5 7/faceDirection farmer 2/faceDirection Elliott 0/viewport 5 5 true/playSound doorClose/pause 500/speak Elliott \"The bolt is drawn. You shall remain safely inside with me until dawn.$l\"/end",
+        "9948188/f Harvey 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Harvey 14 21 2/skippable/pause 400/emote Harvey 16/move Harvey 0 3 2/speak Harvey \"Walking the Bus Stop road after midnight is dangerous, @! Come upstairs to my apartment right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HarveyRoom/warp farmer 6 6/warp Harvey 6 8/faceDirection farmer 2/faceDirection Harvey 0/viewport 6 6 true/playSound doorClose/pause 500/speak Harvey \"Stairwell's locked. You're staying right here where I can watch over you.$l\"/end",
+        "9948189/f Leah 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Leah 14 21 2/skippable/pause 400/emote Leah 20/move Leah 0 3 2/speak Leah \"I waited near your east gate just for this, @. You're coming to my cabin tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation LeahHouse/warp farmer 6 6/warp Leah 6 8/faceDirection farmer 2/faceDirection Leah 0/viewport 6 6 true/playSound doorClose/pause 500/speak Leah \"Door's bolted shut. You're staying with me all night.$l\"/end",
+        "9948190/f Maru 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Maru 14 21 2/skippable/pause 400/emote Maru 32/move Maru 0 3 2/speak Maru \"Intercept confirmed at the Bus Stop, @! Come with me—you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ScienceHouse/warp farmer 7 5/warp Maru 7 7/faceDirection farmer 2/faceDirection Maru 0/viewport 7 5 true/playSound doorClose/pause 500/speak Maru \"Magnetic lock engaged. You're staying here until sunrise.$l\"/end",
+        "9948191/f Penny 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Penny 14 21 2/skippable/pause 400/emote Penny 16/move Penny 0 3 2/speak Penny \"I waited outside your farm entrance hoping you'd come out, @... come stay locked in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation Trailer/warp farmer 12 6/warp Penny 12 8/faceDirection farmer 2/faceDirection Penny 0/viewport 12 6 true/playSound doorClose/pause 500/speak Penny \"Trailer door's locked. Please just stay with me until morning.$l\"/end",
+        "9948192/f Emily 2500/t 2200 2600": "nightTime/14 23/farmer 14 26 0 Emily 14 21 2/skippable/pause 400/emote Emily 20/move Emily 0 3 2/speak Emily \"Our energies met right at the Bus Stop tonight, @! Come back to my room with me.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 16 5/warp Emily 16 7/faceDirection farmer 2/faceDirection Emily 0/viewport 16 5 true/playSound doorClose/pause 500/speak Emily \"Door's locked tight. Stay right here with me until dawn.$l\"/end"
+      }
+    },
+    {
+      "LogName": "Late-Night Mine Rescues (6+ Hearts)",
+      "Action": "EditData",
+      "Target": "Data/Events/Mine",
+      "Entries": {
+        "9948081/f Abigail 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Abigail 18 8 2/skippable/pause 400/emote Abigail 16/move Abigail 0 2 2/speak Abigail \"@... it's past midnight. I knew you were still down in the mines because I watched you cross the mountain bridge three hours ago.$s\"/speak Abigail \"Put your sword away. I'm walking you straight back to your farmhouse door right now—and I'm staying on your porch until you fall asleep.$l\"/end",
+        "9948082/f Sebastian 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Sebastian 18 8 2/skippable/pause 400/emote Sebastian 40/move Sebastian 0 2 2/speak Sebastian \"...Do you have any idea how long I've been waiting outside this elevator shaft, @? It's almost 1:00 AM.$a\"/speak Sebastian \"Come on. I'm walking you home—if you pass out down here, I wouldn't be able to watch over you.$l\"/end",
+        "9948083/f Haley 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Haley 18 8 2/skippable/pause 400/emote Haley 12/move Haley 0 2 2/speak Haley \"Seriously, @?! I walked all the way up to this filthy cave at midnight because you never came back to your farm!$a\"/speak Haley \"You're coming straight home with me right now. Stop making me track you down in the dark.$l\"/end",
+        "9948084/f Alex 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Alex 18 8 2/skippable/pause 400/emote Alex 8/move Alex 0 2 2/speak Alex \"There you are, @. Your farmhouse lights were still off at 11:30, so I tracked you all the way up to the mines.$a\"/speak Alex \"Let's go. Nobody else is going to drag you out of danger at this hour except me.$l\"/end",
+        "9948085/f Sam 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Sam 18 8 2/skippable/pause 400/emote Sam 16/move Sam 0 2 2/speak Sam \"@... I waited outside your farm gate for two hours before realizing you were still up in the mountains.$s\"/speak Sam \"Come on, let's head back to your house. I hate not knowing where you are after midnight.$l\"/end",
+        "9948086/f Shane 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Shane 18 8 2/skippable/pause 400/emote Shane 40/move Shane 0 2 2/speak Shane \"...You're reckless, @. I checked your porch after the saloon closed and came straight up here when you weren't home.$s\"/speak Shane \"Walk with me back to your farm. You're not allowed to get hurt out here.$l\"/end",
+        "9948087/f Elliott 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Elliott 18 8 2/skippable/pause 400/emote Elliott 16/move Elliott 0 2 2/speak Elliott \"At last! My heart nearly stopped when I found your cottage empty past eleven o'clock, @!$s\"/speak Elliott \"Take my arm—I shall escort you back to your bedside personally so no shadow may claim you.$l\"/end",
+        "9948088/f Harvey 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Harvey 18 8 2/skippable/pause 400/emote Harvey 16/move Harvey 0 2 2/speak Harvey \"@! Thank goodness! When your bedroom window stayed dark past midnight, I ran all the way up to the mines!$s\"/speak Harvey \"Your heart rate must be dangerously high. Come home right now—I'm not leaving your side tonight.$l\"/end",
+        "9948089/f Leah 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Leah 18 8 2/skippable/pause 400/emote Leah 16/move Leah 0 2 2/speak Leah \"@... I spotted your lantern heading toward the mountain path hours ago and couldn't sleep until I found you.$s\"/speak Leah \"Let's walk back to your farmhouse together. I need to see you safely behind your own door.$l\"/end",
+        "9948090/f Maru 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Maru 18 8 2/skippable/pause 400/emote Maru 32/move Maru 0 2 2/speak Maru \"Calculated correctly! Your evening footstep trajectory pointed straight to the mines when you didn't return by 11:00 PM.$h\"/speak Maru \"I'm escorting you back to your farmhouse now—consider it mandatory protective supervision, @.$l\"/end",
+        "9948091/f Penny 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Penny 18 8 2/skippable/pause 400/emote Penny 16/move Penny 0 2 2/speak Penny \"@... I was so worried when I walked past your farm and saw you still weren't home.$s\"/speak Penny \"Please let me walk you back to your house. The valley is way too dark for you to be out alone.$l\"/end",
+        "9948092/f Emily 1500/t 2300 2600": "nightTime/18 10/farmer 18 13 0 Emily 18 8 2/skippable/pause 400/emote Emily 20/move Emily 0 2 2/speak Emily \"I felt your aura pulling toward the deep caves at midnight, @, so I followed the thread straight here!$h\"/speak Emily \"Come back to your farmhouse with me now. Our paths aren't meant to separate in the dark.$l\"/end"
+      }
+    },
+    {
+      "LogName": "Late-Night Cindersap Forest Rescues (6+ Hearts) & Forest Abductions (10+ Hearts)",
+      "Action": "EditData",
+      "Target": "Data/Events/Forest",
+      "Entries": {
+        "9948101/f Abigail 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Abigail 68 16 0/skippable/pause 400/move Abigail 0 -4 0/speak Abigail \"Out wandering Cindersap Forest after midnight, @? Good thing I was already patrolling the trees behind your farm.$h\"/speak Abigail \"Come on—I'm walking you straight back through your south gate.$l\"/end",
+        "9948102/f Sebastian 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Sebastian 68 16 0/skippable/pause 400/move Sebastian 0 -4 0/speak Sebastian \"...I saw your silhouette slip out your south farm gate twenty minutes ago. You can't sneak into the woods without me noticing, @.$s\"/speak Sebastian \"Let's go back inside. It's late.$l\"/end",
+        "9948103/f Haley 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Haley 68 16 0/skippable/pause 400/move Haley 0 -4 0/speak Haley \"What are you even doing out in the woods at this hour, @? I nearly ruined my boots following your tracks from the farm!$a\"/speak Haley \"Turn around right now—I'm walking you back to your front door.$l\"/end",
+        "9948104/f Alex 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Alex 68 16 0/skippable/pause 400/move Alex 0 -4 0/speak Alex \"Hold up, @. I saw you head south past Marnie's ranch after 11:00 PM—no way I'm letting you walk the forest alone.$a\"/speak Alex \"I've got your back all the way home.$l\"/end",
+        "9948105/f Sam 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Sam 68 16 0/skippable/pause 400/move Sam 0 -4 0/speak Sam \"Caught you sneaking through the trees, @! I was hanging out near your south fence when you walked right past me.$h\"/speak Sam \"Come on, let's head back to your house before 2:00 AM hits.$l\"/end",
+        "9948106/f Shane 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Shane 68 16 0/skippable/pause 400/move Shane 0 -4 0/speak Shane \"...This is my side of the woods, @. I saw your lantern moving through the trees from the ranch path.$s\"/speak Shane \"Go home and get some sleep. I'll make sure you get back safely.$l\"/end",
+        "9948107/f Elliott 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Elliott 68 16 0/skippable/pause 400/move Elliott 0 -4 0/speak Elliott \"Ah! Wandering the moonlit forest alone at midnight, @? Fate clearly guided my steps to intercept you.$l\"/speak Elliott \"Allow me to walk you back to your doorstep.$s\"/end",
+        "9948108/f Harvey 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Harvey 68 16 0/skippable/pause 400/move Harvey 0 -4 0/speak Harvey \"@! You'll catch a chill wandering Cindersap Forest past eleven o'clock! Good thing I was checking near your south gate.$s\"/speak Harvey \"Let's get you straight back indoors right away.$l\"/end",
+        "9948109/f Leah 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Leah 68 16 0/skippable/pause 400/move Leah 0 -4 0/speak Leah \"I heard footsteps near the river behind my cabin and knew instantly it was you, @.$l\"/speak Leah \"It's way too late to be out here—let me walk you back to your farmhouse.$s\"/end",
+        "9948110/f Maru 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Maru 68 16 0/skippable/pause 400/move Maru 0 -4 0/speak Maru \"I spotted your flashlight beam entering Cindersap Forest from the ridge, @. Statistically, midnight walks here are unsafe.$h\"/speak Maru \"I'm walking you straight back to your farm now.$l\"/end",
+        "9948111/f Penny 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Penny 68 16 0/skippable/pause 400/move Penny 0 -4 0/speak Penny \"@... I saw you leave your farm heading south and hurried after you so you wouldn't be alone in the dark.$s\"/speak Penny \"Please come back home with me right now.$l\"/end",
+        "9948112/f Emily 1500/t 2300 2600": "nightTime/68 12/farmer 68 8 2 Emily 68 16 0/skippable/pause 400/move Emily 0 -4 0/speak Emily \"The forest trees whispered the moment you stepped past your south gate tonight, @! I came straight to find you.$h\"/speak Emily \"Let's walk back to your house under the stars together.$l\"/end",
+
+        "9948201/f Abigail 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Abigail 68 16 0/skippable/pause 400/emote Abigail 16/move Abigail 0 -4 0/speak Abigail \"Forget walking back through your south gate tonight, @—you're coming to my room instead.$a\"/globalFade/viewport -1000 -1000/changeLocation SeedShop/warp farmer 6 6/warp Abigail 6 8/faceDirection farmer 2/faceDirection Abigail 0/viewport 6 6 true/playSound doorClose/pause 500/speak Abigail \"Door's deadbolted. You're staying in my bedroom all night.$l\"/end",
+        "9948202/f Sebastian 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Sebastian 68 16 0/skippable/pause 400/emote Sebastian 40/move Sebastian 0 -4 0/speak Sebastian \"...Deep in the woods after ten, @? You're coming downstairs to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SebastianRoom/warp farmer 5 6/warp Sebastian 5 8/faceDirection farmer 2/faceDirection Sebastian 0/viewport 5 6 true/playSound doorClose/pause 500/speak Sebastian \"Basement door's locked. Just you and me until morning.$l\"/end",
+        "9948203/f Haley 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Haley 68 16 0/skippable/pause 400/emote Haley 12/move Haley 0 -4 0/speak Haley \"Wandering the forest at night, @? Not anymore—you're coming to my bedroom right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 5 6/warp Haley 5 8/faceDirection farmer 2/faceDirection Haley 0/viewport 5 6 true/playSound doorClose/pause 500/speak Haley \"Bedroom door's locked. You're mine for the rest of the night.$l\"/end",
+        "9948204/f Alex 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Alex 68 16 0/skippable/pause 400/emote Alex 8/move Alex 0 -4 0/speak Alex \"No way you're walking these dark woods alone, @. Come on—you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation JoshHouse/warp farmer 14 5/warp Alex 14 7/faceDirection farmer 2/faceDirection Alex 0/viewport 14 5 true/playSound doorClose/pause 500/speak Alex \"Doorway's blocked. You're staying right here until sunrise.$l\"/end",
+        "9948205/f Sam 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Sam 68 16 0/skippable/pause 400/emote Sam 16/move Sam 0 -4 0/speak Sam \"Caught you out in the woods, @! You're coming straight back to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SamHouse/warp farmer 17 15/warp Sam 17 17/faceDirection farmer 2/faceDirection Sam 0/viewport 17 15 true/playSound doorClose/pause 500/speak Sam \"Door's locked and I've got the key. You're staying with me all night.$l\"/end",
+        "9948206/f Shane 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Shane 68 16 0/skippable/pause 400/emote Shane 40/move Shane 0 -4 0/speak Shane \"...You're right near the ranch, @. Come on—you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation AnimalShop/warp farmer 26 6/warp Shane 26 8/faceDirection farmer 2/faceDirection Shane 0/viewport 26 6 true/playSound doorClose/pause 500/speak Shane \"Door's locked. Stay right here with me until morning.$l\"/end",
+        "9948207/f Elliott 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Elliott 68 16 0/skippable/pause 400/emote Elliott 20/move Elliott 0 -4 0/speak Elliott \"The dark woods are no place for you tonight, @. Come to my cabin by the sea.$a\"/globalFade/viewport -1000 -1000/changeLocation ElliottHouse/warp farmer 5 5/warp Elliott 5 7/faceDirection farmer 2/faceDirection Elliott 0/viewport 5 5 true/playSound doorClose/pause 500/speak Elliott \"The bolt is drawn. Tonight you remain inside my quarters until dawn.$l\"/end",
+        "9948208/f Harvey 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Harvey 68 16 0/skippable/pause 400/emote Harvey 16/move Harvey 0 -4 0/speak Harvey \"Out in Cindersap Forest past ten o'clock, @! You're coming upstairs to my apartment right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HarveyRoom/warp farmer 6 6/warp Harvey 6 8/faceDirection farmer 2/faceDirection Harvey 0/viewport 6 6 true/playSound doorClose/pause 500/speak Harvey \"Stairwell's locked. You're staying right here under my care all night.$l\"/end",
+        "9948209/f Leah 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Leah 68 16 0/skippable/pause 400/emote Leah 20/move Leah 0 -4 0/speak Leah \"My cabin is right through those trees, @—and you're staying locked inside with me tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation LeahHouse/warp farmer 6 6/warp Leah 6 8/faceDirection farmer 2/faceDirection Leah 0/viewport 6 6 true/playSound doorClose/pause 500/speak Leah \"Heavy oak door's latched. You're not leaving until morning.$l\"/end",
+        "9948210/f Maru 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Maru 68 16 0/skippable/pause 400/emote Maru 32/move Maru 0 -4 0/speak Maru \"Forest perimeter intercept complete, @! You're coming back to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ScienceHouse/warp farmer 7 5/warp Maru 7 7/faceDirection farmer 2/faceDirection Maru 0/viewport 7 5 true/playSound doorClose/pause 500/speak Maru \"Magnetic door lock engaged. You're staying here until sunrise.$l\"/end",
+        "9948211/f Penny 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Penny 68 16 0/skippable/pause 400/emote Penny 16/move Penny 0 -4 0/speak Penny \"Please don't wander the dark woods alone, @... come stay locked in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation Trailer/warp farmer 12 6/warp Penny 12 8/faceDirection farmer 2/faceDirection Penny 0/viewport 12 6 true/playSound doorClose/pause 500/speak Penny \"Trailer door's locked. Please just stay with me until sunrise.$l\"/end",
+        "9948212/f Emily 2500/t 2200 2600": "nightTime/68 12/farmer 68 8 2 Emily 68 16 0/skippable/pause 400/emote Emily 20/move Emily 0 -4 0/speak Emily \"The forest spirits led me right to you, @! You're staying in my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 16 5/warp Emily 16 7/faceDirection farmer 2/faceDirection Emily 0/viewport 16 5 true/playSound doorClose/pause 500/speak Emily \"My bedroom door is locked tight. Stay right here with me until dawn.$l\"/end"
+      }
+    },
+    {
+      "LogName": "Mountain Late-Night Abductions (10+ Hearts / 2500 pts)",
+      "Action": "EditData",
+      "Target": "Data/Events/Mountain",
+      "Entries": {
+        "9948221/f Abigail 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Abigail 15 24 2/skippable/pause 400/emote Abigail 16/move Abigail 0 3 2/speak Abigail \"Coming down from the mountains after ten o'clock, @? You're coming straight to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SeedShop/warp farmer 6 6/warp Abigail 6 8/faceDirection farmer 2/faceDirection Abigail 0/viewport 6 6 true/playSound doorClose/pause 500/speak Abigail \"Door's deadbolted. You're staying with me until morning.$l\"/end",
+        "9948222/f Sebastian 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Sebastian 15 24 2/skippable/pause 400/emote Sebastian 40/move Sebastian 0 3 2/speak Sebastian \"...My house is right up those stairs, @. Come on—you're staying in my basement tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SebastianRoom/warp farmer 5 6/warp Sebastian 5 8/faceDirection farmer 2/faceDirection Sebastian 0/viewport 5 6 true/playSound doorClose/pause 500/speak Sebastian \"Basement door's locked. Just you and me all night.$l\"/end",
+        "9948223/f Haley 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Haley 15 24 2/skippable/pause 400/emote Haley 12/move Haley 0 3 2/speak Haley \"I walked all the way up to the mountain path to catch you, @! You're coming to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 5 6/warp Haley 5 8/faceDirection farmer 2/faceDirection Haley 0/viewport 5 6 true/playSound doorClose/pause 500/speak Haley \"Door's locked. You're staying with me until sunrise.$l\"/end",
+        "9948224/f Alex 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Alex 15 24 2/skippable/pause 400/emote Alex 8/move Alex 0 3 2/speak Alex \"No way you're walking down from the mines alone this late, @. You're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation JoshHouse/warp farmer 14 5/warp Alex 14 7/faceDirection farmer 2/faceDirection Alex 0/viewport 14 5 true/playSound doorClose/pause 500/speak Alex \"Doorway's blocked. You're staying right here until morning.$l\"/end",
+        "9948225/f Sam 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Sam 15 24 2/skippable/pause 400/emote Sam 16/move Sam 0 3 2/speak Sam \"Caught you on the mountain trail, @! You're coming back to my room with me tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SamHouse/warp farmer 17 15/warp Sam 17 17/faceDirection farmer 2/faceDirection Sam 0/viewport 17 15 true/playSound doorClose/pause 500/speak Sam \"Door's locked tight. You're hanging out with me all night.$l\"/end",
+        "9948226/f Shane 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Shane 15 24 2/skippable/pause 400/emote Shane 40/move Shane 0 3 2/speak Shane \"...You're out way too late up here, @. You're coming back to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation AnimalShop/warp farmer 26 6/warp Shane 26 8/faceDirection farmer 2/faceDirection Shane 0/viewport 26 6 true/playSound doorClose/pause 500/speak Shane \"Door's locked. Stay right here with me until sunrise.$l\"/end",
+        "9948227/f Elliott 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Elliott 15 24 2/skippable/pause 400/emote Elliott 20/move Elliott 0 3 2/speak Elliott \"Descending from the peaks after dark, @? Tonight you are coming to my cabin.$a\"/globalFade/viewport -1000 -1000/changeLocation ElliottHouse/warp farmer 5 5/warp Elliott 5 7/faceDirection farmer 2/faceDirection Elliott 0/viewport 5 5 true/playSound doorClose/pause 500/speak Elliott \"The bolt is drawn. You shall remain safely inside until dawn.$l\"/end",
+        "9948228/f Harvey 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Harvey 15 24 2/skippable/pause 400/emote Harvey 16/move Harvey 0 3 2/speak Harvey \"Walking the mountain cliffs after ten o'clock, @! Come upstairs to my apartment right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HarveyRoom/warp farmer 6 6/warp Harvey 6 8/faceDirection farmer 2/faceDirection Harvey 0/viewport 6 6 true/playSound doorClose/pause 500/speak Harvey \"Stairwell's locked. You're staying right here under my care all night.$l\"/end",
+        "9948229/f Leah 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Leah 15 24 2/skippable/pause 400/emote Leah 20/move Leah 0 3 2/speak Leah \"I tracked you all the way up to the mountain lake, @. You're staying locked inside my cabin tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation LeahHouse/warp farmer 6 6/warp Leah 6 8/faceDirection farmer 2/faceDirection Leah 0/viewport 6 6 true/playSound doorClose/pause 500/speak Leah \"Door's latched shut. You're staying with me until morning.$l\"/end",
+        "9948230/f Maru 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Maru 15 24 2/skippable/pause 400/emote Maru 32/move Maru 0 3 2/speak Maru \"My house is ten steps away, @! Come inside—you're staying in my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ScienceHouse/warp farmer 7 5/warp Maru 7 7/faceDirection farmer 2/faceDirection Maru 0/viewport 7 5 true/playSound doorClose/pause 500/speak Maru \"Magnetic door lock engaged. You're staying here until sunrise.$l\"/end",
+        "9948231/f Penny 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Penny 15 24 2/skippable/pause 400/emote Penny 16/move Penny 0 3 2/speak Penny \"It's too dark on the mountain path for you to be alone, @... come stay locked in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation Trailer/warp farmer 12 6/warp Penny 12 8/faceDirection farmer 2/faceDirection Penny 0/viewport 12 6 true/playSound doorClose/pause 500/speak Penny \"Trailer door's locked. Please just stay with me until sunrise.$l\"/end",
+        "9948232/f Emily 2500/t 2200 2600": "nightTime/15 26/farmer 15 29 0 Emily 15 24 2/skippable/pause 400/emote Emily 20/move Emily 0 3 2/speak Emily \"The mountain winds carried me straight to you, @! You're staying in my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 16 5/warp Emily 16 7/faceDirection farmer 2/faceDirection Emily 0/viewport 16 5 true/playSound doorClose/pause 500/speak Emily \"My bedroom door is locked tight. Stay right here with me until dawn.$l\"/end"
+      }
+    },
+    {
+      "LogName": "Beach Late-Night Abductions (10+ Hearts / 2500 pts)",
+      "Action": "EditData",
+      "Target": "Data/Events/Beach",
+      "Entries": {
+        "9948241/f Abigail 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Abigail 38 12 2/skippable/pause 400/emote Abigail 16/move Abigail 0 3 2/speak Abigail \"Out by the docks after ten o'clock, @? You're coming straight back to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SeedShop/warp farmer 6 6/warp Abigail 6 8/faceDirection farmer 2/faceDirection Abigail 0/viewport 6 6 true/playSound doorClose/pause 500/speak Abigail \"Door's deadbolted. You're staying with me until morning.$l\"/end",
+        "9948242/f Sebastian 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Sebastian 38 12 2/skippable/pause 400/emote Sebastian 40/move Sebastian 0 3 2/speak Sebastian \"...I knew I'd find you staring at the ocean at night, @. You're coming to my basement tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SebastianRoom/warp farmer 5 6/warp Sebastian 5 8/faceDirection farmer 2/faceDirection Sebastian 0/viewport 5 6 true/playSound doorClose/pause 500/speak Sebastian \"Basement door's locked. Just you and me all night.$l\"/end",
+        "9948243/f Haley 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Haley 38 12 2/skippable/pause 400/emote Haley 12/move Haley 0 3 2/speak Haley \"Wandering the beach at midnight, @? You're coming straight to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 5 6/warp Haley 5 8/faceDirection farmer 2/faceDirection Haley 0/viewport 5 6 true/playSound doorClose/pause 500/speak Haley \"Door's locked. You're staying with me until sunrise.$l\"/end",
+        "9948244/f Alex 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Alex 38 12 2/skippable/pause 400/emote Alex 8/move Alex 0 3 2/speak Alex \"Beach is empty after ten, @. Come on—you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation JoshHouse/warp farmer 14 5/warp Alex 14 7/faceDirection farmer 2/faceDirection Alex 0/viewport 14 5 true/playSound doorClose/pause 500/speak Alex \"Doorway's blocked. You're staying right here until morning.$l\"/end",
+        "9948245/f Sam 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Sam 38 12 2/skippable/pause 400/emote Sam 16/move Sam 0 3 2/speak Sam \"Caught you down by the tide pools, @! You're coming back to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SamHouse/warp farmer 17 15/warp Sam 17 17/faceDirection farmer 2/faceDirection Sam 0/viewport 17 15 true/playSound doorClose/pause 500/speak Sam \"Door's locked tight. You're hanging out with me all night.$l\"/end",
+        "9948246/f Shane 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Shane 38 12 2/skippable/pause 400/emote Shane 40/move Shane 0 3 2/speak Shane \"...Too dark by the piers to be alone, @. You're coming back to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation AnimalShop/warp farmer 26 6/warp Shane 26 8/faceDirection farmer 2/faceDirection Shane 0/viewport 26 6 true/playSound doorClose/pause 500/speak Shane \"Door's locked. Stay right here with me until sunrise.$l\"/end",
+        "9948247/f Elliott 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Elliott 38 12 2/skippable/pause 400/emote Elliott 20/move Elliott 0 3 2/speak Elliott \"Right outside my doorstep under the stars, @! Come inside my cabin tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ElliottHouse/warp farmer 5 5/warp Elliott 5 7/faceDirection farmer 2/faceDirection Elliott 0/viewport 5 5 true/playSound doorClose/pause 500/speak Elliott \"The bolt is drawn. Tonight you remain inside my cabin until dawn.$l\"/end",
+        "9948248/f Harvey 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Harvey 38 12 2/skippable/pause 400/emote Harvey 16/move Harvey 0 3 2/speak Harvey \"The sea air is freezing after ten o'clock, @! Come upstairs to my apartment right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HarveyRoom/warp farmer 6 6/warp Harvey 6 8/faceDirection farmer 2/faceDirection Harvey 0/viewport 6 6 true/playSound doorClose/pause 500/speak Harvey \"Stairwell's locked. You're staying right here under my care all night.$l\"/end",
+        "9948249/f Leah 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Leah 38 12 2/skippable/pause 400/emote Leah 20/move Leah 0 3 2/speak Leah \"I followed your footprints across the sand, @. You're staying locked inside my cabin tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation LeahHouse/warp farmer 6 6/warp Leah 6 8/faceDirection farmer 2/faceDirection Leah 0/viewport 6 6 true/playSound doorClose/pause 500/speak Leah \"Door's latched shut. You're staying with me until morning.$l\"/end",
+        "9948250/f Maru 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Maru 38 12 2/skippable/pause 400/emote Maru 32/move Maru 0 3 2/speak Maru \"Coastal intercept complete, @! You're coming back to my bedroom tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ScienceHouse/warp farmer 7 5/warp Maru 7 7/faceDirection farmer 2/faceDirection Maru 0/viewport 7 5 true/playSound doorClose/pause 500/speak Maru \"Magnetic door lock engaged. You're staying here until sunrise.$l\"/end",
+        "9948251/f Penny 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Penny 38 12 2/skippable/pause 400/emote Penny 16/move Penny 0 3 2/speak Penny \"Please don't stay out by the ocean alone tonight, @... come stay locked in my room with me.$a\"/globalFade/viewport -1000 -1000/changeLocation Trailer/warp farmer 12 6/warp Penny 12 8/faceDirection farmer 2/faceDirection Penny 0/viewport 12 6 true/playSound doorClose/pause 500/speak Penny \"Trailer door's locked. Please just stay with me until sunrise.$l\"/end",
+        "9948252/f Emily 2500/t 2200 2600": "nightTime/38 14/farmer 38 17 0 Emily 38 12 2/skippable/pause 400/emote Emily 20/move Emily 0 3 2/speak Emily \"The ocean tide pulled me straight to you tonight, @! You're staying in my bedroom.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 16 5/warp Emily 16 7/faceDirection farmer 2/faceDirection Emily 0/viewport 16 5 true/playSound doorClose/pause 500/speak Emily \"My bedroom door is locked tight. Stay right here with me until dawn.$l\"/end"
+      }
+    },
+    {
+      "LogName": "Late-Night Backwoods Abductions (10+ Hearts / 2500 pts) - North Farm Exit",
+      "Action": "EditData",
+      "Target": "Data/Events/Backwoods",
+      "Entries": {
+        "9948141/f Abigail 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Abigail 20 12 2/skippable/pause 400/emote Abigail 16/move Abigail 0 3 2/speak Abigail \"I'm done letting you walk back to an empty farmhouse alone, @. You're coming with me tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SeedShop/warp farmer 6 6/warp Abigail 6 8/faceDirection farmer 2/faceDirection Abigail 0/viewport 6 6 true/playSound doorClose/pause 500/speak Abigail \"Don't bother trying the bedroom door—I deadbolted it from the inside. You're staying in my room tonight where I can keep an eye on you.$l\"/question fork0 \"#Stay quiet and stay the night with her.#Try to reach for the bedroom door.\"/fork Abduction_Resist_Abigail/friendship Abigail 40/speak Abigail \"Good... Sit down and rest, @. Nobody in Pelican Town is taking you away from me.$l\"/end",
+        "Abduction_Resist_Abigail": "friendship Abigail -30/move Abigail 0 -1 0/speak Abigail \"Uh-uh. Sit back down, @—you're not leaving my room until morning.$a\"/end",
+
+        "9948142/f Sebastian 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Sebastian 20 12 2/skippable/pause 400/emote Sebastian 40/move Sebastian 0 3 2/speak Sebastian \"...Stop walking toward your farm, @. I'm taking you downstairs where nobody else can bother us.$a\"/globalFade/viewport -1000 -1000/changeLocation SebastianRoom/warp farmer 5 6/warp Sebastian 5 8/faceDirection farmer 2/faceDirection Sebastian 0/viewport 5 6 true/playSound doorClose/pause 500/speak Sebastian \"I locked the basement door behind us. No windows, no visitors—just you and me all night.$l\"/question fork0 \"#Accept it and sit on the couch.#Walk toward the basement stairs.\"/fork Abduction_Resist_Sebastian/friendship Sebastian 40/speak Sebastian \"...Thanks for not fighting me on this. Get some sleep, @.$l\"/end",
+        "Abduction_Resist_Sebastian": "friendship Sebastian -30/move Sebastian 0 -1 0/speak Sebastian \"Don't even try the stairs. You're staying down here with me tonight.$a\"/end",
+
+        "9948143/f Haley 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Haley 20 12 2/skippable/pause 400/emote Haley 12/move Haley 0 3 2/speak Haley \"Forget going back to your farm tonight, @. You're coming straight to my house right now.$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 5 6/warp Haley 5 8/faceDirection farmer 2/faceDirection Haley 0/viewport 5 6 true/playSound doorClose/pause 500/speak Haley \"Emily's already asleep, and I locked my bedroom door. You're officially mine for the rest of the night.$l\"/question fork0 \"#Stay put in her room.#Reach for the doorknob.\"/fork Abduction_Resist_Haley/friendship Haley 40/speak Haley \"See? That wasn't so hard. Now you don't have to leave my sight.$l\"/end",
+        "Abduction_Resist_Haley": "friendship Haley -30/move Haley 0 -1 0/speak Haley \"Nice try, @, I hid the key. You're not going anywhere tonight.$a\"/end",
+
+        "9948144/f Alex 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Alex 20 12 2/skippable/pause 400/emote Alex 8/move Alex 0 3 2/speak Alex \"You're not going back to that empty farmhouse tonight, @. Come on—you're staying in my room.$a\"/globalFade/viewport -1000 -1000/changeLocation JoshHouse/warp farmer 14 5/warp Alex 14 7/faceDirection farmer 2/faceDirection Alex 0/viewport 14 5 true/playSound doorClose/pause 500/speak Alex \"I blocked the doorway so you can't slip out. You're safest right here with me.$l\"/question fork0 \"#Stay in his room for the night.#Try to push past him.\"/fork Abduction_Resist_Alex/friendship Alex 40/speak Alex \"That's what I wanted to hear. Get some rest, @—I've got guard duty.$l\"/end",
+        "Abduction_Resist_Alex": "friendship Alex -30/move Alex 0 -1 0/speak Alex \"Not happening, @. You're staying right here until sunrise.$a\"/end",
+
+        "9948145/f Sam 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Sam 20 12 2/skippable/pause 400/emote Sam 16/move Sam 0 3 2/speak Sam \"Hold up, @—I can't stand letting you walk home alone anymore. You're coming to my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation SamHouse/warp farmer 17 15/warp Sam 17 17/faceDirection farmer 2/faceDirection Sam 0/viewport 17 15 true/playSound doorClose/pause 500/speak Sam \"I locked my bedroom door and turned the music up so nobody hears a thing. You're hanging out with me all night.$l\"/question fork0 \"#Stay and listen to music with him.#Try to unlock the bedroom door.\"/fork Abduction_Resist_Sam/friendship Sam 40/speak Sam \"Awesome... I knew you'd rather stay locked in here with me, @.$l\"/end",
+        "Abduction_Resist_Sam": "friendship Sam -30/move Sam 0 -1 0/speak Sam \"Whoa, chill out—I pocketed the key. You're staying right here tonight.$a\"/end",
+
+        "9948146/f Shane 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Shane 20 12 2/skippable/pause 400/emote Shane 40/move Shane 0 3 2/speak Shane \"...Don't fight me on this, @. I'm taking you back to my room so you can't disappear on me.$a\"/globalFade/viewport -1000 -1000/changeLocation AnimalShop/warp farmer 26 6/warp Shane 26 8/faceDirection farmer 2/faceDirection Shane 0/viewport 26 6 true/playSound doorClose/pause 500/speak Shane \"Door's locked. Just sit down and stay with me tonight—I need to know you're right here.$l\"/question fork0 \"#Sit down quietly.#Step toward the door.\"/fork Abduction_Resist_Shane/friendship Shane 40/speak Shane \"...Thanks, @. Just stay still and let me watch over you.$l\"/end",
+        "Abduction_Resist_Shane": "friendship Shane -30/move Shane 0 -1 0/speak Shane \"No. You're not walking out that door tonight, @.$a\"/end",
+
+        "9948147/f Elliott 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Elliott 20 12 2/skippable/pause 400/emote Elliott 20/move Elliott 0 3 2/speak Elliott \"Forgive my boldness, @, yet I can bear our nightly parting no longer. Come to my cabin.$a\"/globalFade/viewport -1000 -1000/changeLocation ElliottHouse/warp farmer 5 5/warp Elliott 5 7/faceDirection farmer 2/faceDirection Elliott 0/viewport 5 5 true/playSound doorClose/pause 500/speak Elliott \"The bolt is drawn and the tide is high. Tonight you remain inside my quarters where only I may gaze upon you.$l\"/question fork0 \"#Remain calmly inside his cabin.#Test the locked cabin door.\"/fork Abduction_Resist_Elliott/friendship Elliott 40/speak Elliott \"My heart sings at your obedience, @. Rest now beside the sea.$l\"/end",
+        "Abduction_Resist_Elliott": "friendship Elliott -30/move Elliott 0 -1 0/speak Elliott \"Alas, the key rests safely in my coat pocket. You shall not depart until dawn.$a\"/end",
+
+        "9948148/f Harvey 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Harvey 20 12 2/skippable/pause 400/emote Harvey 16/move Harvey 0 3 2/speak Harvey \"It's far too late for you to be wandering outdoors, @! I'm taking you upstairs to my apartment for overnight observation.$a\"/globalFade/viewport -1000 -1000/changeLocation HarveyRoom/warp farmer 6 6/warp Harvey 6 8/faceDirection farmer 2/faceDirection Harvey 0/viewport 6 6 true/playSound doorClose/pause 500/speak Harvey \"I locked the clinic stairwell behind us. You're staying right here in my room where I can monitor you all night.$l\"/question fork0 \"#Cooperate and stay the night.#Try to open the stairwell door.\"/fork Abduction_Resist_Harvey/friendship Harvey 40/speak Harvey \"Thank you for cooperating, @. You're completely safe under my care.$l\"/end",
+        "Abduction_Resist_Harvey": "friendship Harvey -30/move Harvey 0 -1 0/speak Harvey \"Doctor's orders, @—the door stays locked until morning.$a\"/end",
+
+        "9948149/f Leah 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Leah 20 12 2/skippable/pause 400/emote Leah 20/move Leah 0 3 2/speak Leah \"No more walking back to that lonely farmhouse, @. You're spending the night inside my cabin.$a\"/globalFade/viewport -1000 -1000/changeLocation LeahHouse/warp farmer 6 6/warp Leah 6 8/faceDirection farmer 2/faceDirection Leah 0/viewport 6 6 true/playSound doorClose/pause 500/speak Leah \"I latched the heavy oak door from the inside. Stay right here so I can keep you all to myself tonight.$l\"/question fork0 \"#Stay inside her cabin.#Reach for the door latch.\"/fork Abduction_Resist_Leah/friendship Leah 40/speak Leah \"I knew you'd understand, @. Nobody else needs to know where you are tonight.$l\"/end",
+        "Abduction_Resist_Leah": "friendship Leah -30/move Leah 0 -1 0/speak Leah \"Don't bother—I slid the deadbolt shut. You're staying with me until morning.$a\"/end",
+
+        "9948150/f Maru 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Maru 20 12 2/skippable/pause 400/emote Maru 32/move Maru 0 3 2/speak Maru \"Evening perimeter breach detected, @! Come with me—you're staying in my room tonight.$a\"/globalFade/viewport -1000 -1000/changeLocation ScienceHouse/warp farmer 7 5/warp Maru 7 7/faceDirection farmer 2/faceDirection Maru 0/viewport 7 5 true/playSound doorClose/pause 500/speak Maru \"I engaged the magnetic lock on my bedroom door. You're staying right here under my direct supervision until sunrise.$l\"/question fork0 \"#Stay quietly in her room.#Inspect the locked bedroom door.\"/fork Abduction_Resist_Maru/friendship Maru 40/speak Maru \"Optimal choice, @. Now I don't have to worry about you leaving my sight.$l\"/end",
+        "Abduction_Resist_Maru": "friendship Maru -30/move Maru 0 -1 0/speak Maru \"Bypassing that lock without my passcode is impossible, @. Stay put.$a\"/end",
+
+        "9948151/f Penny 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Penny 20 12 2/skippable/pause 400/emote Penny 16/move Penny 0 3 2/speak Penny \"Please don't go back to your farm tonight, @... I can't bear being separated from you anymore.$a\"/globalFade/viewport -1000 -1000/changeLocation Trailer/warp farmer 12 6/warp Penny 12 8/faceDirection farmer 2/faceDirection Penny 0/viewport 12 6 true/playSound doorClose/pause 500/speak Penny \"I locked the trailer door behind us. Just stay in my room tonight... please don't try to leave.$l\"/question fork0 \"#Stay quietly with Penny.#Try to unlock the trailer door.\"/fork Abduction_Resist_Penny/friendship Penny 40/speak Penny \"Thank you, @... Having you locked in here with me is everything I wished for.$l\"/end",
+        "Abduction_Resist_Penny": "friendship Penny -30/move Penny 0 -1 0/speak Penny \"No, please—don't touch the door! You're staying right here with me tonight.$a\"/end",
+
+        "9948152/f Emily 2500/t 2200 2600": "nightTime/20 14/farmer 20 17 0 Emily 20 12 2/skippable/pause 400/emote Emily 20/move Emily 0 3 2/speak Emily \"The stars told me tonight is the night I stop letting you walk away from me, @!$a\"/globalFade/viewport -1000 -1000/changeLocation HaleyHouse/warp farmer 16 5/warp Emily 16 7/faceDirection farmer 2/faceDirection Emily 0/viewport 16 5 true/playSound doorClose/pause 500/speak Emily \"I locked my bedroom door and placed my protective crystals against the frame. You're staying right here with me until dawn.$l\"/question fork0 \"#Stay in Emily's room.#Try the bedroom door.\"/fork Abduction_Resist_Emily/friendship Emily 40/speak Emily \"Our energies are finally sealed in the same room all night, @.$l\"/end",
+        "Abduction_Resist_Emily": "friendship Emily -30/move Emily 0 -1 0/speak Emily \"The door won't budge until sunrise, @. Relax and stay with me.$a\"/end"
+      }
+    },
+    {
+      "LogName": "Stage 3 Cutscenes (9 Hearts / 2250 pts) - Indoor Farmhouse Midnight Break-Ins",
+      "Action": "EditData",
+      "Target": "Data/Events/FarmHouse",
+      "Entries": {
+        "9948021/f Abigail 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Abigail 6 5 2/skippable/pause 500/emote Abigail 16/speak Abigail \"Shh... don't turn on the lamp, @. Your front lock is way too easy to pick.$s\"/move Abigail 0 2 2/speak Abigail \"I've been standing beside your bed in the dark waiting for you to come home. Now I'm not leaving until morning.$l\"/pause 400/warp Abigail -100 -100/playSound doorClose/end",
+        "9948022/f Sebastian 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Sebastian 6 5 2/skippable/pause 500/emote Sebastian 40/speak Sebastian \"...You're finally home. I climbed through your bedroom window twenty minutes ago—your room is the only place I feel calm, @.$s\"/move Sebastian 0 2 2/speak Sebastian \"Don't bother checking the locks. Go to sleep... I'll watch the door from the shadows.$l\"/pause 400/warp Sebastian -100 -100/playSound doorClose/end",
+        "9948023/f Haley 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Haley 6 5 2/skippable/pause 500/emote Haley 20/speak Haley \"Surprise! Your spare key under the mat is pathetic, so I let myself in and reorganized your nightstand.$h\"/move Haley 0 2 2/speak Haley \"I've been waiting in your bedroom since midnight just to see your face. Admit it—you love having me in your house.$l\"/pause 400/warp Haley -100 -100/playSound doorClose/end",
+        "9948024/f Alex 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Alex 6 5 2/skippable/pause 500/emote Alex 8/speak Alex \"Hey, @. Don't freak out—I slipped the latch on your bedroom window to make sure nobody else was inside.$a\"/move Alex 0 2 2/speak Alex \"I swept the whole house while I waited for you. Nobody protects what's theirs like I do.$l\"/pause 400/warp Alex -100 -100/playSound doorClose/end",
+        "9948025/f Sam 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Sam 6 5 2/skippable/pause 500/emote Sam 16/speak Sam \"Whoa, you're back early! I was just standing beside your pillow listening to the room... don't ask where I got a copy of your house key.$s\"/move Sam 0 2 2/speak Sam \"It's so quiet inside your house after midnight. You don't have to lock up for me, @.$l\"/pause 400/warp Sam -100 -100/playSound doorClose/end",
+        "9948026/f Shane 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Shane 6 5 2/skippable/pause 500/emote Shane 40/speak Shane \"...Yeah, I broke into your house again. Sitting on the edge of your bed is the only time my head stays quiet, @.$s\"/move Shane 0 2 2/speak Shane \"I just needed to be inside your space for a little while. You're all I have left—don't try to shut me out.$l\"/pause 400/warp Shane -100 -100/playSound doorClose/end",
+        "9948027/f Elliott 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Elliott 6 5 2/skippable/pause 500/emote Elliott 20/speak Elliott \"Ah, my muse returns! Forgive the intrusion—I unlatched your window so I could admire the moonlight upon your pillow.$l\"/move Elliott 0 2 2/speak Elliott \"Standing inside your quiet sanctum brings me endless peace. My devotion knows neither locks nor boundaries, @.$s\"/pause 400/warp Elliott -100 -100/playSound doorClose/end",
+        "9948028/f Harvey 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Harvey 6 5 2/skippable/pause 500/emote Harvey 16/speak Harvey \"@! I—I used a spare key I copied from your clinic file so I could check your pulse while you sleep.$s\"/move Harvey 0 2 2/speak Harvey \"I couldn't rest until I knew you were safe inside your own bed. Let me take care of you... forever.$l\"/pause 400/warp Harvey -100 -100/playSound doorClose/end",
+        "9948029/f Leah 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Leah 6 5 2/skippable/pause 500/emote Leah 20/speak Leah \"You caught me inside... I was just sitting at the foot of your bed sketching you while the house was quiet.$l\"/move Leah 0 2 2/speak Leah \"The light through your bedroom window at midnight is unforgettable. Nobody in this valley cares for you the way I do.$s\"/pause 400/warp Leah -100 -100/playSound doorClose/end",
+        "9948030/f Maru 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Maru 6 5 2/skippable/pause 500/emote Maru 32/speak Maru \"Oh! Don't mind the small device by your doorknob—I built a silent tumbler decoder so I could let myself into your bedroom after midnight.$h\"/move Maru 0 2 2/speak Maru \"Your deadbolt only took four seconds to bypass. You can't lock me out, @.$l\"/pause 400/warp Maru -100 -100/playSound doorClose/end",
+        "9948031/f Penny 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Penny 6 5 2/skippable/pause 500/emote Penny 16/speak Penny \"@... please don't be mad that I slipped inside your house. It's so warm in your bedroom compared to the trailer.$s\"/move Penny 0 2 2/speak Penny \"I was just tidying your bedside table while waiting for you to get home. Say I can stay tonight.$l\"/pause 400/warp Penny -100 -100/playSound doorClose/end",
+        "9948032/f Emily 2250/t 2200 2600": "nightTime/6 6/farmer 3 9 0 Emily 6 5 2/skippable/pause 500/emote Emily 20/speak Emily \"Our auras pulled me straight through your unlocked window tonight, @! I was standing right beside your bed listening to your dreams.$h\"/move Emily 0 2 2/speak Emily \"Your whole house hums with our shared energy after midnight. Our souls are bound together now—there's no escape.$l\"/pause 400/warp Emily -100 -100/playSound doorClose/end"
       }
     }
   ]
