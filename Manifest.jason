@@ -1,0 +1,10 @@
+{
+  "Name": "Yandere Valley - Dark Obsession",
+  "Author": "Fro0tLo0ps",
+  "Version": "1.0.0",
+  "Description": "All marriage candidates become darkly obsessed at high hearts, breaking into your farmhouse at night and secretly tending your farm.",
+  "UniqueID": "YourName.YandereValley",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  }
+}
